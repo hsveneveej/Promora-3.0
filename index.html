@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Promora — Comparador de Bónus</title>
+<!-- PWA: os ícones e o manifesto da app são gerados pelo script abaixo (não precisas de outros ficheiros) -->
+<meta name="theme-color" content="#0a0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Promora">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Ícone da app (desenhado aqui) + manifesto para "Baixar app". Tudo dentro deste ficheiro. */
+(function(){
+  var P = 'M168 404V112h104c62 0 102 36 102 92s-40 92-102 92h-44v108z M228 246h40c30 0 46-15 46-42s-16-42-46-42h-40z';
+  function icon(size, mode){            // mode: 'any' (cantos redondos) | 'maskable' (Android) | 'full' (iPhone)
+    try{
+      var c = document.createElement('canvas'); c.width = c.height = size;
+      var x = c.getContext('2d'); if(!x || !window.Path2D) return '';
+      var s = size / 512, r = 112 * s;
+      x.save();
+      if(mode === 'any'){
+        x.beginPath(); x.moveTo(r,0); x.arcTo(size,0,size,size,r); x.arcTo(size,size,0,size,r);
+        x.arcTo(0,size,0,0,r); x.arcTo(0,0,size,0,r); x.closePath(); x.clip();
+      }
+      var g = x.createRadialGradient(size*.3, size*.2, 0, size*.3, size*.2, size*.95);
+      g.addColorStop(0, '#16303f'); g.addColorStop(.65, '#0a0e14'); g.addColorStop(1, '#0a0e14');
+      x.fillStyle = g; x.fillRect(0, 0, size, size);
+      if(mode === 'any'){ x.strokeStyle = 'rgba(0,230,118,.35)'; x.lineWidth = 6*s; x.stroke(); }
+      x.restore();
+      var k = mode === 'maskable' ? .78 : mode === 'full' ? .9 : 1;
+      x.save();
+      x.translate(size/2, size/2); x.scale(s*k, s*k); x.translate(-256, -256);
+      x.fillStyle = '#e8eef7'; x.fill(new Path2D(P), 'evenodd');
+      x.shadowColor = '#00e676'; x.shadowBlur = 36 * s * k; x.fillStyle = '#00e676';
+      x.beginPath(); x.arc(368, 372, 30, 0, Math.PI*2); x.fill();
+      x.restore();
+      return c.toDataURL('image/png');
+    }catch(e){ return ''; }
+  }
+  function addLink(rel, href, type){
+    if(!href) return;
+    var l = document.createElement('link'); l.rel = rel; l.href = href; if(type) l.type = type;
+    l.setAttribute('data-dyn', '');      // gerado ao abrir a página
+    document.head.appendChild(l);
+  }
+  var i192 = icon(192, 'any');
+  window.PROMORA_ICON = i192;
+  addLink('icon', icon(64, 'any'), 'image/png');
+  addLink('apple-touch-icon', icon(180, 'full'));
+  if(/^https?:$/.test(location.protocol) && i192){
+    var here = location.href.split('#')[0].split('?')[0];
+    var scope = here.replace(/[^\/]*$/, '');
+    var manifest = {
+      name: 'Promora', short_name: 'Promora',
+      description: 'Os melhores bónus, lado a lado.',
+      start_url: here, scope: scope, display: 'standalone',
+      background_color: '#0a0e14', theme_color: '#0a0e14', lang: 'pt',
+      icons: [
+        { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: icon(512, 'any'), sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: icon(512, 'maskable'), sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ]
+    };
+    var murl = window.Blob && URL.createObjectURL
+      ? URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }))
+      : 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    addLink('manifest', murl);
+  }
+})();
+</script>
+<style>
+body[data-theme="neon"]{--bg:#0a0e14;--bg-glow:#10202b;--panel:#121a25;--panel2:#0f1620;--line:#1f2a3a;--text:#e8eef7;--muted:#8094ad;--accent:#00e676;--shadow:rgba(0,0,0,.7);--card-grad:linear-gradient(180deg,#131c28,#0f1620)}
+body[data-theme="ocean"]{--bg:#06121b;--bg-glow:#0d2a3d;--panel:#0f2230;--panel2:#0a1822;--line:#1a3448;--text:#e6f4fb;--muted:#6d8fa6;--accent:#00b8d4;--shadow:rgba(0,0,0,.7);--card-grad:linear-gradient(180deg,#0f2230,#0a1822)}
+body[data-theme="royal"]{--bg:#0d0a1a;--bg-glow:#1c1440;--panel:#191233;--panel2:#100b21;--line:#2a2048;--text:#ede9fe;--muted:#8b7fa8;--accent:#a855f7;--shadow:rgba(0,0,0,.75);--card-grad:linear-gradient(180deg,#191233,#100b21)}
+body[data-theme="sunset"]{--bg:#12060a;--bg-glow:#3a141c;--panel:#251218;--panel2:#190a0f;--line:#3d1c26;--text:#fce7f0;--muted:#a87a8a;--accent:#ff6b35;--shadow:rgba(0,0,0,.75);--card-grad:linear-gradient(180deg,#251218,#190a0f)}
+body[data-theme="light"]{--bg:#f4f7fb;--bg-glow:#e3ecf5;--panel:#ffffff;--panel2:#eef2f7;--line:#e1e8ef;--text:#0f172a;--muted:#64748b;--accent:#0a7c5b;--shadow:rgba(15,23,42,.14);--card-grad:linear-gradient(180deg,#ffffff,#f8fafc)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(1400px 700px at 50% -20%,var(--bg-glow) 0%,var(--bg) 60%);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.15}
+
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,36px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:-.03em;cursor:default;user-select:none}
+.brand .dot{width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent);transition:all .3s}
+.head-right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.icon-btn:hover{background:var(--panel);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.icon-btn:active{transform:scale(.94)}
+.age{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.hero{padding-top:clamp(26px,4vw,46px);padding-bottom:clamp(30px,5vw,50px)}
+.kicker{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;padding:6px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.hero h1{font-size:clamp(32px,5.5vw,56px);margin-bottom:18px;max-width:840px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:clamp(15px,1.7vw,18px);color:var(--muted);max-width:640px}
+
+.platforms{padding-bottom:clamp(40px,6vw,70px)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:10px}
+.section-head h2{font-size:clamp(22px,3vw,28px)}
+.section-head .sub{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+.pcard{--c:#00e676;position:relative;background:var(--card-grad);border:1px solid var(--line);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s;box-shadow:0 20px 50px -30px var(--shadow)}
+.pcard::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(160deg,var(--c),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.4;pointer-events:none;transition:opacity .25s}
+.pcard:hover{border-color:color-mix(in srgb,var(--c) 50%,var(--line));transform:translateY(-3px);box-shadow:0 26px 60px -28px var(--shadow)}
+.pcard:hover::before{opacity:.8}
+.pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.logo{width:52px;height:52px;border-radius:15px;flex:0 0 auto;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:22px;background:linear-gradient(135deg,rgba(0,0,0,.35),var(--c));color:#04120a;box-shadow:0 8px 24px -10px var(--c)}
+.pc-badge{font-family:'Space Grotesk';font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent);white-space:nowrap}
+.pc-title{font-size:22px;margin-bottom:2px}
+.pc-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.bonus{background:linear-gradient(180deg,color-mix(in srgb,var(--text) 3%,transparent),color-mix(in srgb,#000 12%,transparent));border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bonus .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.bonus .val{font-family:'Space Grotesk';font-size:26px;font-weight:700;line-height:1}
+.bonus .val small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:4px}
+.bonus .tag{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.terms{list-style:none;font-size:13px;color:var(--muted);margin-bottom:16px;flex:1}
+.terms li{display:flex;gap:9px;padding:4px 0;align-items:center}
+.terms li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:0 0 auto;box-shadow:0 0 8px var(--c)}
+.btn{width:100%;padding:13px 16px;border-radius:12px;border:none;font-family:'Space Grotesk';font-weight:600;font-size:14px;cursor:pointer;letter-spacing:.01em;transition:filter .15s,transform .1s,background .15s,border-color .15s}
+.btn.primary{background:var(--c,var(--accent));color:#04120a}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.primary:active{transform:scale(.985)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:9px;font-size:13px;padding:10px 14px}
+.btn.ghost:hover{background:var(--panel2);border-color:color-mix(in srgb,var(--c,var(--accent)) 40%,var(--line))}
+
+/* ============ BOTS À VENDA (topo) ============ */
+.top{padding-top:clamp(16px,3vw,30px)}
+.bots-head{--c:var(--accent);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.bots-head i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:tagPulse 1.8s ease-out infinite}
+.bots{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,16px)}
+.bot{--c:#ffc83d;position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic tx bt";align-items:center;gap:14px;padding:14px 16px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 60%),linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));box-shadow:0 18px 44px -28px var(--shadow);
+  animation:qin .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * .12s);
+  transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
+.bot:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 65%,var(--line));box-shadow:0 24px 50px -26px var(--shadow),0 0 40px -22px var(--c)}
+.bot::after{content:"";position:absolute;right:-50px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent);pointer-events:none}
+.bot-ic{grid-area:ic;position:relative;z-index:1;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#14110a;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));box-shadow:0 8px 22px -10px var(--c);animation:lfloat 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -1.4s)}
+.bot-ic svg{width:29px;height:29px}
+.bot-ic .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite;animation-delay:calc(var(--i) * 1.7s)}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+.bot-tx{grid-area:tx;min-width:0;position:relative;z-index:1}
+.bot-name{font-family:'Space Grotesk';font-weight:700;font-size:17px;line-height:1.2}
+.bot-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bot-bt{grid-area:bt;display:flex;flex-direction:column;align-items:flex-end;gap:8px;position:relative;z-index:1}
+.bot-price{position:relative;z-index:1;font-family:'Space Grotesk';font-weight:700;font-size:23px;line-height:1;color:var(--text);white-space:nowrap}
+.bot-price small{font-size:12px;font-weight:700;color:var(--c);margin-left:4px}
+.bot-buy{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:11px;border:none;background:var(--c);color:#14110a;font-family:'Space Grotesk';font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px -12px var(--c);transition:filter .15s,transform .1s}
+.bot-buy:hover{filter:brightness(1.08)}
+.bot-buy:active{transform:scale(.97)}
+.bot-buy svg{width:16px;height:16px;flex:0 0 auto}
+@media (max-width:640px){
+  .bot{grid-template-columns:auto 1fr;grid-template-areas:"ic pr" "tx tx" "bt bt";gap:10px;padding:13px}
+  .bot-ic{width:42px;height:42px;border-radius:12px}
+  .bot-ic svg{width:24px;height:24px}
+  .bot-bt{display:contents}
+  .bot-price{grid-area:pr;justify-self:end;font-size:19px}
+  .bot-price small{font-size:11px;margin-left:3px}
+  .bot-buy{grid-area:bt;width:100%;padding:10px 8px}
+  .bot-name{font-size:15px}
+  .bot-desc{font-size:12px}
+}
+
+/* ============ VÍDEO (por cima do comparador) ============ */
+.vid{margin-top:clamp(16px,3vw,26px)}
+.vid-frame{--ar:16 / 9;position:relative;width:100%;max-width:min(760px,calc(70vh * (var(--ar))));aspect-ratio:var(--ar);margin:0 auto;border-radius:20px;overflow:hidden;background:#000;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));box-shadow:0 30px 70px -36px var(--shadow),0 0 70px -34px var(--accent);animation:qin .8s cubic-bezier(.22,1,.36,1) .25s both}
+.vid-frame video,.vid-frame iframe,.vid-frame .vid-poster{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}
+.vid-frame .vid-poster{object-fit:cover}
+.vid-cover{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;border:0;padding:0;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(0,0,0,.08) 40%,rgba(0,0,0,.6));transition:opacity .35s}
+.vid-cover.gone{opacity:0;pointer-events:none}
+.vid-play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);animation:vidPulse 2.2s ease-out infinite;transition:transform .2s}
+.vid-cover:hover .vid-play{transform:scale(1.08)}
+.vid-play svg{width:30px;height:30px;margin-left:4px}
+.vid-title{position:absolute;left:18px;right:18px;bottom:16px;font-family:'Space Grotesk';font-weight:700;font-size:clamp(15px,2.2vw,21px);line-height:1.25;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.vid-badge{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vid-badge i{width:6px;height:6px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 8px #ff3b5c}
+.vid-empty{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:20px;text-align:center;color:var(--muted);
+  background:radial-gradient(70% 90% at 50% 35%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--panel2)}
+.vid-empty b{font-family:'Space Grotesk';font-size:clamp(16px,2.2vw,20px);color:var(--text)}
+.vid-empty span{font-size:13px;margin-top:-6px}
+@keyframes vidPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 22px transparent}}
+@media (max-width:560px){
+  .vid-frame{border-radius:16px}
+  .vid-play{width:60px;height:60px}
+  .vid-play svg{width:24px;height:24px}
+}
+
+/* ============ ACESSO RÁPIDO (topo) ============ */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,4vw,36px)}
+.qcard{
+  --c:#00e676;position:relative;display:flex;flex-direction:column;gap:14px;
+  padding:16px 16px 16px 20px;border-radius:18px;overflow:hidden;
+  background:
+    radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),
+    linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));
+  box-shadow:0 18px 44px -28px var(--shadow),inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent);
+  animation:qin .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * .1s + .1s);
+  transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s;
+}
+.qcard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 60%,var(--line));box-shadow:0 24px 50px -26px var(--shadow),0 0 40px -22px var(--c)}
+.qcard::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 4px 4px 0;background:var(--c);box-shadow:0 0 14px var(--c)}
+.qcard::after{content:"";position:absolute;right:-50px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent);pointer-events:none}
+@keyframes qin{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.q-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.q-logo{width:44px;height:44px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#04120a;background:linear-gradient(135deg,rgba(0,0,0,.3),var(--c));box-shadow:0 6px 18px -8px var(--c)}
+.q-info{flex:1;min-width:0}
+.q-name{font-family:'Space Grotesk';font-weight:700;font-size:16.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-bonus{font-size:12.5px;color:var(--muted);margin-top:3px}
+.q-bonus b{font-family:'Space Grotesk';font-size:14.5px;font-weight:700;color:var(--c)}
+.q-rank{font-family:'Space Grotesk';font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:color-mix(in srgb,var(--c) 10%,transparent);padding:3px 8px;border-radius:7px}
+.q-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;position:relative;z-index:1}
+.qbtn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:11px;border:1px solid transparent;font-family:'Space Grotesk';font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,color .25s,box-shadow .25s,filter .15s,transform .1s}
+.qbtn svg{width:16px;height:16px;flex:0 0 auto}
+.qbtn:active{transform:scale(.97)}
+
+/* ===== ORDEM OBRIGATÓRIA: 1) Criar conta  2) Receber bónus ===== */
+.st{display:inline-flex;align-items:center;gap:7px}
+.st.when-done{display:none}
+.done .st.when-todo{display:none}
+.done .st.when-done{display:inline-flex}
+.n{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:11px;font-weight:700;line-height:1;background:rgba(4,18,10,.2);flex:0 0 auto}
+.lock{opacity:.75}
+/* antes de criar conta: "Criar conta" em destaque, "Receber bónus" bloqueado */
+.qbtn.b-signup,.btn.b-signup{background:var(--c);border:1px solid transparent;color:#04120a;box-shadow:0 10px 24px -12px var(--c)}
+.qbtn.b-bonus,.btn.b-bonus{background:color-mix(in srgb,var(--panel2) 60%,transparent);border:1px dashed color-mix(in srgb,var(--c) 32%,var(--line));color:var(--muted);box-shadow:none}
+.qbtn.b-bonus .n,.btn.b-bonus .n{background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.qbtn.b-signup:hover,.btn.b-signup:hover{filter:brightness(1.08)}
+.qbtn.b-bonus:hover,.btn.b-bonus:hover{color:var(--text);border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+/* depois de criar conta: troca o destaque */
+.done .qbtn.b-signup,.done .btn.b-signup{background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--text);box-shadow:none;filter:none}
+.done .qbtn.b-bonus,.done .btn.b-bonus{background:var(--c);border:1px solid transparent;color:#04120a;box-shadow:0 10px 24px -12px var(--c)}
+.done .qbtn.b-bonus:hover,.done .btn.b-bonus:hover{filter:brightness(1.08);color:#04120a}
+.done .b-signup svg{color:var(--c)}
+.qcard:not(.done) .b-bonus.shine::after,.pcard:not(.done) .b-bonus.shine::after,.done .b-signup.shine::after{display:none}
+.busy{pointer-events:none}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;flex:0 0 auto}
+@keyframes spin{to{rotate:360deg}}
+
+/* contador só na plataforma onde a pessoa clicou em "Criar conta" */
+.cd-strip{position:relative;z-index:1;display:flex;align-items:center;gap:11px;padding:10px 12px 12px;border-radius:13px;overflow:hidden;
+  background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),var(--panel2);
+  border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));animation:cdIn .5s cubic-bezier(.22,1,.36,1)}
+.cd-strip[hidden]{display:none}
+.cd-ico{width:32px;height:32px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;color:#04120a;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:cdPulse 2s ease-out infinite}
+.cd-ico svg{width:17px;height:17px}
+.cd-txt{flex:1;min-width:0;line-height:1.25}
+.cd-txt small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.cd-txt span{display:block;font-size:12px;color:var(--muted)}
+.cd-time{font-family:'Space Grotesk';font-weight:700;font-size:23px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+.cd-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);box-shadow:0 0 10px var(--c);transition:width .5s linear}
+.cd-strip.expired{border-color:color-mix(in srgb,#ff5566 45%,var(--line));background:color-mix(in srgb,#ff5566 7%,var(--panel2))}
+.cd-strip.expired .cd-ico{background:#ff5566;animation:none}
+.cd-strip.expired small{color:#ff7788}
+.cd-strip.expired .cd-time{color:var(--muted)}
+.pcard .cd-strip{margin-bottom:12px}
+@keyframes cdIn{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}
+@keyframes cdPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+
+.pc-actions{display:flex;flex-direction:column;gap:9px}
+.btn.step{display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s,border-color .25s,color .25s,box-shadow .25s,filter .15s,transform .1s}
+.btn.step svg{width:17px;height:17px;flex:0 0 auto}
+.btn.step:active{transform:scale(.985)}
+.quick-note{margin-top:12px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+
+/* brilho que passa nos botões principais */
+.shine{position:relative;overflow:hidden;isolation:isolate}
+.shine::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;animation-delay:var(--sd,0s);pointer-events:none}
+@keyframes shine{0%{left:-70%}38%,100%{left:135%}}
+
+/* ============ CARTÕES ANIMADOS ============ */
+.js .pcard:not(.in){opacity:0}
+.pcard.in{animation:cardIn .85s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * .13s)}
+@keyframes cardIn{from{opacity:0;translate:0 34px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+.pcard .logo{animation:lfloat 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -1.1s)}
+@keyframes lfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.pc-glare{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.pc-glare::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,color-mix(in srgb,#fff 8%,transparent),transparent);transform:skewX(-18deg);animation:glare 7s ease-in-out infinite;animation-delay:calc(var(--i) * 1.3s + 1.5s)}
+@keyframes glare{0%{left:-60%}28%,100%{left:140%}}
+.bonus .tag{display:flex;align-items:center;gap:6px}
+.bonus .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:tagPulse 1.8s ease-out infinite}
+@keyframes tagPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
+
+/* ============ DEPOIMENTOS ============ */
+@property --tang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.testimonials{padding-bottom:clamp(44px,6vw,80px)}
+.tst-head{text-align:center;margin-bottom:clamp(24px,4vw,38px)}
+.tst-head h2{font-size:clamp(24px,3.4vw,34px)}
+.tst-head p{color:var(--muted);font-size:14px;margin-top:8px}
+.tst-wrap{position:relative;max-width:640px;margin:0 auto}
+.tst-glow{position:absolute;left:6%;right:6%;top:8%;bottom:24%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent);filter:blur(40px);opacity:.75;pointer-events:none;z-index:0}
+.tst-stage{position:relative;z-index:1;display:grid;padding-bottom:36px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+
+.tcard{
+  grid-area:1/1;position:relative;display:flex;flex-direction:column;
+  border-radius:24px;padding:28px 28px 22px;overflow:hidden;
+  background:
+    radial-gradient(140% 90% at 0% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 55%),
+    var(--card-grad);
+  box-shadow:0 30px 70px -36px var(--shadow);
+  opacity:0;pointer-events:none;
+  transform-origin:50% 100%;
+  transform:translateY(48px) scale(.84);
+  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,box-shadow .5s ease;
+  will-change:transform,opacity;
+}
+.tcard > *{position:relative;z-index:1;transition:opacity .35s ease}
+.tcard.is-next > *,.tcard.is-next2 > *{opacity:0}
+/* borda com brilho a girar */
+.tcard::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:
+    conic-gradient(from var(--tang),transparent 0deg 190deg,color-mix(in srgb,var(--accent) 55%,transparent) 260deg,var(--accent) 300deg,color-mix(in srgb,var(--accent) 40%,#fff) 318deg,transparent 350deg),
+    linear-gradient(var(--line),var(--line));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:tspin 4.5s linear infinite;animation-play-state:paused;
+}
+/* padrão de pontos no canto */
+.tcard::after{
+  content:"";position:absolute;top:0;right:0;width:190px;height:190px;pointer-events:none;z-index:0;
+  background-image:radial-gradient(color-mix(in srgb,var(--accent) 50%,transparent) 1px,transparent 1.6px);
+  background-size:13px 13px;
+  -webkit-mask-image:radial-gradient(circle at 100% 0%,#000,transparent 68%);
+  mask-image:radial-gradient(circle at 100% 0%,#000,transparent 68%);
+  opacity:.4;
+}
+@keyframes tspin{to{--tang:360deg}}
+
+.tcard.is-active{opacity:1;transform:none;pointer-events:auto;z-index:3;box-shadow:0 34px 80px -38px var(--shadow),0 0 70px -32px color-mix(in srgb,var(--accent) 75%,transparent)}
+.tcard.is-active::before{animation-play-state:running}
+.tcard.is-next{opacity:.5;transform:translateY(16px) scale(.94);z-index:2}
+.tcard.is-next2{opacity:.2;transform:translateY(31px) scale(.88);z-index:1}
+.tcard.is-out{opacity:0;transform:translateX(-80px) rotate(-6deg) scale(.95);z-index:4;transition:transform .55s cubic-bezier(.55,0,.45,1),opacity .4s ease}
+
+.tcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tq{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);box-shadow:0 10px 26px -14px var(--accent)}
+.tq svg{width:22px;height:22px}
+.tstars{display:flex;gap:3px}
+.tstars svg{width:17px;height:17px;fill:#ffbf2f;filter:drop-shadow(0 0 5px rgba(255,191,47,.5))}
+.tbody{flex:1;display:flex;align-items:center}
+.ttext{font-size:17px;line-height:1.65;font-weight:500;color:var(--text);letter-spacing:-.005em;text-wrap:pretty}
+.tdiv{height:1px;margin:20px 0 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent),var(--line) 40%,transparent)}
+.tauthor{display:flex;align-items:center;gap:13px}
+.tavatar{width:50px;height:50px;flex:0 0 auto;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--av),transparent 40%,var(--av) 80%)}
+.tavatar span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--panel2);font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:.02em;color:#0a0f16;background:linear-gradient(135deg,color-mix(in srgb,var(--av) 55%,#fff),var(--av))}
+.tmeta{flex:1;min-width:0}
+.tname{font-family:'Space Grotesk';font-weight:600;font-size:15.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tloc{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.tloc svg{width:12px;height:12px;flex:0 0 auto;color:var(--accent);opacity:.85}
+.tidx{font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.tidx b{color:var(--text);font-weight:700}
+
+/* entradas animadas do cartão activo */
+@keyframes trise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tpop{0%{opacity:0;transform:scale(.3) rotate(-30deg)}100%{opacity:1;transform:none}}
+.tcard.is-active .ttext{animation:trise .7s .1s cubic-bezier(.22,1,.36,1) both}
+.tcard.is-active .tauthor{animation:trise .7s .2s cubic-bezier(.22,1,.36,1) both}
+.tcard.is-active .tstars svg{animation:tpop .5s cubic-bezier(.34,1.56,.64,1) both}
+.tcard.is-active .tstars svg:nth-child(2){animation-delay:.06s}
+.tcard.is-active .tstars svg:nth-child(3){animation-delay:.12s}
+.tcard.is-active .tstars svg:nth-child(4){animation-delay:.18s}
+.tcard.is-active .tstars svg:nth-child(5){animation-delay:.24s}
+
+.tst-empty{grid-area:1/1;text-align:center;padding:30px;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:16px}
+
+/* controlos */
+.tst-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px;position:relative;z-index:2}
+.tst-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .1s}
+.tst-nav svg{width:18px;height:18px}
+.tst-nav:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 0 22px -8px var(--accent)}
+.tst-nav:active{transform:scale(.92)}
+.tst-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:260px}
+.tst-dot{position:relative;width:8px;height:8px;border-radius:99px;border:none;padding:0;cursor:pointer;overflow:hidden;background:color-mix(in srgb,var(--text) 18%,transparent);transition:width .45s cubic-bezier(.22,1,.36,1),background .3s}
+.tst-dot.on{width:34px;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.tst-dot::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:inherit;box-shadow:0 0 10px var(--accent)}
+.tst-dot.on::after{width:calc(var(--p,0) * 100%)}
+
+/* ============ INFO ============ */
+.info{padding-bottom:clamp(50px,7vw,80px)}
+.info-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.info-col h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.info-col h3 .dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}
+.info-col p{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:52px clamp(16px,4vw,32px) 108px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(560px,80%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+footer::after{content:"";position:absolute;left:50%;top:-150px;width:min(520px,100%);height:280px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 13%,transparent),transparent);pointer-events:none}
+footer > *{position:relative;z-index:1}
+footer .flogo{font-family:'Space Grotesk';font-weight:700;font-size:22px;color:var(--text);display:inline-flex;align-items:center;gap:9px}
+footer .flogo .dot{width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent)}
+.ftag{font-family:'Space Grotesk';font-size:clamp(19px,2.6vw,24px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin-top:10px}
+.ftag em{font-style:normal;color:var(--accent)}
+.fmsg{max-width:540px;margin:10px auto 0;font-size:14px;line-height:1.7}
+.fbadges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
+.fbadges span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;font-size:12px;font-weight:600;color:var(--text);border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 75%,transparent)}
+.fbadges svg{width:14px;height:14px;color:var(--accent);flex:0 0 auto}
+.fcopy{margin-top:22px;font-size:11.5px;opacity:.75}
+
+/* WHATSAPP FAB */
+.wa-fab{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.65);transition:transform .2s,box-shadow .2s;text-decoration:none;border:none;cursor:pointer}
+.wa-fab:hover{transform:scale(1.08);box-shadow:0 18px 44px -8px rgba(37,211,102,.85)}
+.wa-fab:active{transform:scale(.96)}
+.wa-fab svg{width:32px;height:32px;position:relative;z-index:2}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:1}
+.wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:wa-pulse 2s ease-out infinite;z-index:0;pointer-events:none}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
+/* salto leve do botão do grupo */
+.wa-fab{animation:wa-bounce 3s ease-in-out infinite}
+@keyframes wa-bounce{0%,58%,100%{translate:0 0}66%{translate:0 -11px}74%{translate:0 0}80%{translate:0 -4px}86%{translate:0 0}}
+.wa-badge{position:absolute;top:-2px;right:-2px;z-index:3;min-width:18px;height:18px;border-radius:99px;background:#ff3355;color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--bg)}
+.wa-badge.show{display:flex}
+
+/* OVERLAYS */
+.overlay{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{width:min(520px,100%);max-height:88vh;background:var(--card-grad);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,30px);position:relative;overflow:hidden;display:flex;flex-direction:column;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px -24px var(--shadow)}
+.overlay.open .modal{transform:translateY(0) scale(1)}
+.modal .close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .15s}
+.modal .close:hover{color:var(--text);background:var(--panel);border-color:var(--muted)}
+.modal h3{font-size:20px;margin-bottom:4px;padding-right:40px}
+.modal .msub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.mbody{font-size:13.5px;color:var(--text);line-height:1.65;overflow-y:auto;min-height:0;padding-right:4px}
+.mbody p{margin-bottom:10px}
+.mbody strong{color:var(--accent)}
+.mbody ul{margin:6px 0 12px 20px;color:var(--muted)}
+.mbody li{margin-bottom:4px}
+
+.auth-form{display:flex;flex-direction:column;gap:12px}
+.auth-input{padding:13px 14px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:14px;letter-spacing:.05em}
+.auth-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.auth-err{font-size:12px;color:#ff5566;min-height:16px;text-align:center}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+.admin-panel{width:min(920px,100%);max-height:92vh;background:var(--card-grad);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px -24px var(--shadow)}
+.overlay.open .admin-panel{transform:translateY(0) scale(1)}
+.admin-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.admin-head h2{font-size:18px}
+.admin-head .close{position:static;width:auto;height:auto;padding:4px 10px;background:none;border:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.admin-head .close:hover{color:var(--text);background:none}
+.admin-body{overflow-y:auto;padding:22px 24px 26px;display:flex;flex-direction:column;gap:22px}
+.admin-section h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.admin-platform{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.admin-platform h4{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-bottom:4px;text-transform:uppercase}
+.admin-label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted);font-weight:600}
+.admin-label input,.admin-label textarea,.admin-label select{padding:10px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:13.5px;width:100%;transition:border-color .15s}
+.admin-label textarea{resize:vertical;min-height:62px;font-family:inherit;line-height:1.5}
+.admin-label input:focus,.admin-label textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.admin-label input[type="color"]{padding:4px;height:42px;cursor:pointer}
+.admin-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-row-3{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:10px}
+.theme-swatches{display:flex;gap:10px;flex-wrap:wrap}
+.theme-swatch{width:44px;height:44px;border-radius:12px;cursor:pointer;background:var(--swatch,#222);border:2px solid var(--line);display:grid;place-items:center;position:relative;transition:transform .15s,border-color .15s}
+.theme-swatch:hover{transform:scale(1.05)}
+.theme-swatch.selected{border-color:var(--text);box-shadow:0 0 0 2px color-mix(in srgb,var(--text) 30%,transparent)}
+.theme-swatch.selected::after{content:"✓";color:#fff;font-weight:700;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.theme-swatch[data-theme="light"]::after{color:#0f172a;text-shadow:none}
+.admin-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--line);margin-top:6px}
+.admin-actions .btn{width:auto;padding:11px 22px}
+.admin-actions{flex-wrap:wrap}
+.admin-note{font-size:12.5px;line-height:1.6;color:var(--muted);padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--panel2));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))}
+.admin-note b{color:var(--text)}
+.admin-note code{font-size:12px;color:var(--accent)}
+.admin-note.draft{background:color-mix(in srgb,#ffb300 9%,var(--panel2));border-color:color-mix(in srgb,#ffb300 35%,var(--line))}
+
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 20px;border-radius:12px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 20px 60px -20px var(--shadow);z-index:200;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ APP (instalar + atualizações) ============ */
+body{--on-accent:#04120a}
+body[data-theme="light"]{--on-accent:#ffffff}
+.install-btn{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:11px;border:none;background:var(--accent);color:var(--on-accent);font-family:'Space Grotesk';font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px -10px var(--accent);transition:filter .15s,transform .1s}
+.install-btn svg{width:16px;height:16px;flex:0 0 auto}
+.install-btn:hover{filter:brightness(1.08)}
+.install-btn:active{transform:scale(.96)}
+.notif-btn{position:relative}
+.notif-btn svg{transform-origin:50% 10%}
+.notif-btn:not(.on) svg{animation:bell 4s ease-in-out infinite}
+@keyframes bell{0%,82%,100%{rotate:0deg}85%{rotate:14deg}88%{rotate:-12deg}91%{rotate:8deg}94%{rotate:-5deg}97%{rotate:2deg}}
+.notif-btn.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.notif-btn.on::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+body.standalone .install-btn,body.standalone .js-install{display:none}
+
+.appband{padding-bottom:clamp(44px,6vw,70px)}
+.ab-box{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,30px);padding:clamp(20px,3vw,30px);border-radius:22px;
+  background:radial-gradient(90% 140% at 0% 50%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 26px 60px -34px var(--shadow)}
+.ab-box::after{content:"";position:absolute;right:-80px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent);pointer-events:none}
+.ab-icon{position:relative;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(160deg,#16283a,#0a0e14);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 16px 36px -16px var(--accent);font-family:'Space Grotesk';font-weight:700;font-size:38px;color:#e8eef7;animation:lfloat 3.6s ease-in-out infinite}
+.ab-icon i{position:absolute;right:17px;bottom:19px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.ab-text h3{font-size:clamp(19px,2.4vw,24px);margin-bottom:6px}
+.ab-text p{font-size:13.5px;color:var(--muted);max-width:520px}
+.ab-perks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.ab-perks span{display:flex;align-items:center;gap:6px}
+.ab-perks span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.ab-actions{display:flex;flex-direction:column;gap:9px;min-width:210px;position:relative;z-index:1}
+.ab-actions .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0}
+.ab-actions .btn svg{width:17px;height:17px}
+.ab-actions .btn.primary{--c:var(--accent);color:var(--on-accent)}
+.ab-actions .btn.ghost.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+
+/* instruções de instalação */
+.inst-modal{width:min(440px,100%)}
+.inst-modal .mbody{padding-top:2px}
+.inst-steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px;margin:4px 0 14px!important;padding:0}
+.inst-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;color:var(--text);margin:0!important}
+.inst-steps li::before{content:counter(s);flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:13px;color:var(--on-accent);background:var(--accent)}
+.inst-steps b{color:var(--text)}
+.inst-other summary{cursor:pointer;font-size:12.5px;color:var(--muted);padding:8px 0}
+.inst-other h4{font-size:13px;margin:12px 0 6px;color:var(--text)}
+.inst-other p{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.inst-note{font-size:12px;color:var(--muted);padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+
+/* ============ CONTADOR DO BÓNUS (após "Criar conta") ============ */
+.bonus-modal{--c:var(--accent);width:min(440px,100%);overflow-y:auto;overscroll-behavior:contain}
+.bonus-modal > *{flex-shrink:0}
+.bm-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:38px}
+.bm-logo{width:50px;height:50px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:21px;color:#04120a;background:linear-gradient(135deg,rgba(0,0,0,.3),var(--c));box-shadow:0 8px 22px -10px var(--c)}
+.bm-kicker{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.bonus-modal .bm-head h3{font-size:20px;margin:3px 0 0;padding:0}
+.bm-timer{text-align:center;padding:16px 14px 14px;margin-bottom:14px;border-radius:16px;background:radial-gradient(120% 120% at 50% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%),var(--panel2);border:1px solid color-mix(in srgb,var(--c) 32%,var(--line))}
+.bm-tlabel{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.bm-digits{display:flex;justify-content:center;align-items:flex-start;gap:8px}
+.bm-seg{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bm-seg span{min-width:66px;padding:11px 6px;border-radius:13px;font-family:'Space Grotesk';font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text);background:linear-gradient(180deg,color-mix(in srgb,var(--text) 7%,var(--panel)),var(--panel));border:1px solid var(--line);box-shadow:inset 0 -3px 0 color-mix(in srgb,#000 22%,transparent),0 10px 24px -16px var(--c)}
+.bm-seg span.bump{animation:bump .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{0%{transform:translateY(-5px);opacity:.5}100%{transform:none;opacity:1}}
+.bm-seg small{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bm-digits b{font-family:'Space Grotesk';font-size:28px;line-height:56px;color:var(--c);animation:colon 1s steps(1) infinite}
+@keyframes colon{50%{opacity:.25}}
+.bm-bar{height:4px;margin-top:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bm-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--c);box-shadow:0 0 10px var(--c);transition:width .3s linear}
+.bm-timer.expired{border-color:color-mix(in srgb,#ff5566 45%,var(--line));background:var(--panel2)}
+.bm-timer.expired .bm-tlabel{color:#ff7788}
+.bm-timer.expired .bm-digits b{animation:none;color:var(--muted)}
+.bm-exp{display:none;font-size:12.5px;color:var(--muted);margin-top:10px}
+.bm-timer.expired .bm-exp{display:block}
+.bm-step{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 5%,transparent)}
+.bm-step-ico{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;color:#04120a;background:var(--c);box-shadow:0 6px 16px -8px var(--c)}
+.bm-step-ico svg{width:18px;height:18px}
+.bm-step strong{display:block;font-family:'Space Grotesk';font-size:15.5px;color:var(--text);margin-bottom:2px}
+.bm-step span{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.bm-terms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.bm-terms .lbl{width:100%;font-size:11.5px;color:var(--muted)}
+.bm-terms em{font-style:normal;font-size:11.5px;padding:4px 10px;border-radius:99px;color:var(--muted);background:var(--panel2);border:1px solid var(--line)}
+.bm-thanks{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 26%,transparent)}
+.bm-heart{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);animation:beat 1.6s ease-in-out infinite}
+.bm-heart svg{width:19px;height:19px}
+@keyframes beat{0%,100%{scale:1}15%{scale:1.15}30%{scale:1}45%{scale:1.1}}
+.bm-thanks p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.bm-thanks strong{display:block;color:var(--text);font-family:'Space Grotesk';font-size:14.5px;margin-bottom:2px}
+.bm-foot{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
+.bm-claim{display:flex;align-items:center;justify-content:center;gap:8px;border-color:color-mix(in srgb,var(--c) 45%,var(--line))!important}
+.bm-claim svg{width:16px;height:16px;color:var(--c)}
+
+/* janela "Primeiro, cria a tua conta" */
+.refuse-modal{--c:var(--accent);width:min(420px,100%);text-align:center;align-items:center;overflow-y:auto;overscroll-behavior:contain}
+.refuse-modal > *{flex-shrink:0}
+.rf-ico{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;margin:4px auto 14px;color:#ff7788;background:color-mix(in srgb,#ff5566 13%,transparent);border:1px solid color-mix(in srgb,#ff5566 35%,transparent);animation:rfPulse 1.8s ease-out infinite}
+.rf-ico svg{width:30px;height:30px}
+.rf-kicker{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff7788}
+.refuse-modal h3{padding:0!important;margin:5px 0 8px!important;font-size:22px!important}
+.rf-text{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:16px}
+.rf-text b{color:var(--text)}
+.rf-steps{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;width:100%}
+.rf-step{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:600;font-size:13.5px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.rf-step span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line)}
+.rf-step svg{width:14px;height:14px}
+.rf-step.now{color:var(--text);border-color:color-mix(in srgb,var(--c) 60%,var(--line));background:color-mix(in srgb,var(--c) 11%,transparent)}
+.rf-step.now span{background:var(--c);color:#04120a;border-color:transparent}
+.rf-step.locked{border-style:dashed}
+.rf-line{flex:0 0 20px;height:2px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px);opacity:.6}
+.rf-other{font-size:12.5px;color:var(--muted);line-height:1.5;padding:10px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px;width:100%}
+.rf-other b{color:var(--text)}
+.rf-other[hidden]{display:none}
+.refuse-modal .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.refuse-modal .btn svg{width:17px;height:17px}
+.rf-hint{font-size:12px;color:var(--muted);margin-top:10px}
+@keyframes rfPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,#ff5566 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+
+@media (max-width:860px){
+  .ab-box{grid-template-columns:auto 1fr}
+  .ab-actions{grid-column:1 / -1;flex-direction:row;min-width:0}
+  .ab-actions .btn{flex:1}
+}
+@media (max-width:560px){
+  .install-btn span{display:none}
+  .install-btn{width:38px;padding:0;justify-content:center}
+  .head-right{gap:8px}
+  .ab-box{grid-template-columns:1fr;text-align:left}
+  .ab-icon{width:62px;height:62px;border-radius:18px;font-size:31px}
+  .ab-icon i{right:13px;bottom:15px;width:9px;height:9px}
+  .ab-actions{flex-direction:column}
+  .bm-seg span{min-width:58px;font-size:28px;padding:10px 5px}
+  .bm-digits b{line-height:48px}
+  .bm-head{margin-bottom:14px}
+  .bm-timer{padding:13px 12px 12px}
+  .bm-step{padding:12px}
+  .bm-step span,.bm-thanks p{font-size:12.5px}
+  .bm-thanks{margin-top:12px;padding:12px}
+  .rf-step{font-size:12.5px;padding:7px 9px;gap:6px}
+  .rf-step span{width:20px;height:20px;font-size:11px}
+  .rf-line{flex-basis:12px}
+  .cd-time{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  .notif-btn svg,.ab-icon,.bm-heart,.bm-digits b,.bm-seg span.bump,.cd-strip,.cd-ico,.rf-ico{animation:none}
+}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr}
+  .info-box{grid-template-columns:1fr;gap:20px}
+  .admin-row-3{grid-template-columns:1fr 1fr}
+  .admin-row-3 .admin-label:last-child{grid-column:span 2}
+  .tcard{padding:22px 20px 18px;border-radius:20px}
+  .ttext{font-size:15.5px}
+  .tq{width:40px;height:40px;border-radius:12px}
+  .tq svg{width:19px;height:19px}
+  .tstars svg{width:15px;height:15px}
+}
+@media (max-width:400px){
+  .brand{font-size:19px}
+  .age{display:none}
+  .wa-fab{width:54px;height:54px;right:16px}
+  .wa-fab svg{width:28px;height:28px}
+  .tavatar{width:44px;height:44px}
+  .tavatar span{font-size:14px}
+  .tname{font-size:14.5px}
+  .tst-controls{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tcard{transition:opacity .3s ease}
+  .tcard::before{animation:none}
+  .tcard.is-active .ttext,.tcard.is-active .tauthor,.tcard.is-active .tstars svg{animation:none}
+  .qcard,.pcard.in,.pcard .logo,.pc-glare::before,.shine::after,.bonus .tag::before,.wa-fab,.bot,.bot-ic,.bot-ic .eye,.vid-frame,.vid-play,.bots-head i{animation:none}
+}
+</style>
+</head>
+<body data-theme="neon">
+
+<header>
+  <div class="brand" id="brand" title="Promora"><span class="dot"></span>Promora</div>
+  <div class="head-right">
+    <button class="icon-btn notif-btn js-updates" id="notifBtn" title="Receber atualizações" aria-label="Receber atualizações">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    </button>
+    <button class="install-btn js-install" id="installBtn" title="Baixar app" aria-label="Baixar app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span>Baixar app</span>
+    </button>
+    <button class="icon-btn" id="themeCycle" title="Mudar tema" aria-label="Mudar tema">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/><path d="M12 21a3 3 0 0 1-3-3c0-2 3-3 3-5"/>
+      </svg>
+    </button>
+    <span class="age">18+</span>
+  </div>
+</header>
+
+<main>
+<section class="top wrap">
+  <div class="bots-head"><i></i>Bots disponíveis</div>
+  <div class="bots" id="botsGrid"></div>
+  <div class="vid">
+    <div class="vid-frame" id="vidFrame"></div>
+  </div>
+</section>
+
+<section class="hero wrap">
+  <div class="kicker">Comparador de bónus</div>
+  <h1>Compara bónus de apostas <em>sem iscas falsas</em>.</h1>
+  <p class="lead">Valores claros, termos visíveis e botão que te leva ao site oficial — sem empurrar para o depósito. Cada cartão mostra o que a plataforma realmente pede.</p>
+  <div class="quick" id="quickGrid"></div>
+  <p class="quick-note">Primeiro cria a conta, depois recebe o bónus · Novos clientes · 18+ · Aplicam-se os termos de cada plataforma</p>
+</section>
+
+<section class="platforms wrap">
+  <div class="section-head">
+    <h2>Plataformas em destaque</h2>
+    <div class="sub">Bónus, rollover e prazos lado a lado</div>
+  </div>
+  <div class="grid" id="platformGrid"></div>
+</section>
+
+<section class="appband wrap">
+  <div class="ab-box">
+    <div class="ab-icon" aria-hidden="true">P<i></i></div>
+    <div class="ab-text">
+      <h3>Leva a Promora no bolso</h3>
+      <p>Instala a app no telemóvel ou no computador e abre os bónus com um toque. Ativa as atualizações para saberes quando sai um bónus novo.</p>
+      <div class="ab-perks"><span>Android, iPhone e PC</span><span>Sem loja de apps</span><span>Ocupa pouco espaço</span></div>
+    </div>
+    <div class="ab-actions">
+      <button class="btn primary shine js-install" id="installBtn2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Baixar app
+      </button>
+      <button class="btn ghost js-updates" id="notifBtn2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="js-updates-label">Receber atualizações</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials wrap">
+  <div class="tst-head">
+    <div class="kicker">Depoimentos</div>
+    <h2>O que dizem os utilizadores</h2>
+    <p>Experiências partilhadas por quem já usou as plataformas</p>
+  </div>
+
+  <div class="tst-wrap">
+    <div class="tst-glow"></div>
+    <div class="tst-stage" id="tstStage"></div>
+    <div class="tst-controls">
+      <button class="tst-nav" id="tstPrev" aria-label="Anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="tst-dots" id="tstDots"></div>
+      <button class="tst-nav" id="tstNext" aria-label="Próximo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="info wrap">
+  <div class="info-box">
+    <div class="info-col">
+      <h3><span class="dot"></span>Como funcionam os bónus</h3>
+      <p>Um bónus de apostas é crédito extra com condições: normalmente exige um depósito mínimo, um <em>rollover</em> (apostar X vezes o valor) e um prazo de validade. Lê sempre os termos da casa antes de aceitar.</p>
+    </div>
+    <div class="info-col">
+      <h3><span class="dot"></span>Jogo responsável</h3>
+      <p>Apostar não é forma de ganhar dinheiro — é entretenimento. Define um limite antes de começar, nunca apostes dinheiro que precisas e procura ajuda se sentires que perdeste o controlo. Apenas para maiores de 18 anos.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="flogo"><span class="dot"></span>Promora</div>
+  <p class="ftag">Os melhores bónus, <em>lado a lado</em>.</p>
+  <p class="fmsg">Juntamos as ofertas num só lugar para escolheres com calma e confiança. Antes de aceitar um bónus, espreita as condições no site de cada plataforma.</p>
+  <div class="fbadges">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Apenas maiores de 18</span>
+    <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Joga com responsabilidade</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Termos sempre visíveis</span>
+  </div>
+  <div class="fcopy">© <span id="fyear">2026</span> Promora. Todos os direitos reservados.</div>
+</footer>
+
+<button class="wa-fab" id="waFab" aria-label="Entrar no grupo do WhatsApp" title="Entrar no grupo do WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M16.003 2.667c-7.36 0-13.333 5.973-13.333 13.333 0 2.347.613 4.64 1.787 6.667L2.667 29.333l6.827-1.787A13.27 13.27 0 0 0 16 29.333c7.36 0 13.333-5.973 13.333-13.333S23.363 2.667 16.003 2.667zm7.747 18.933c-.32.907-1.867 1.76-2.560 1.840-.693.08-1.333.24-4.267-1.067-3.520-1.573-5.733-5.467-5.907-5.720-.173-.253-1.413-1.880-1.413-3.587 0-1.707.880-2.533 1.200-2.880.320-.347.693-.440.933-.440.240 0 .480.027.693.040.213.013.507-.080.787.613.280.693.960 2.347 1.040 2.520.080.173.133.373.027.600-.107.227-.160.373-.320.573-.160.200-.333.440-.480.587-.160.160-.320.347-.133.680.187.320.827 1.360 1.760 2.200 1.213 1.093 2.213 1.427 2.533 1.587.320.160.507.133.693-.080.187-.213.787-.907.993-1.227.213-.320.427-.253.720-.147.293.107 1.867.880 2.187 1.040.320.160.533.240.613.373.080.133.080.800-.240 1.707z"/>
+  </svg>
+  <span class="wa-badge" id="waBadge">1</span>
+</button>
+
+<div class="overlay" id="termsOverlay">
+  <div class="modal">
+    <button class="close" onclick="closeOverlay('termsOverlay')">×</button>
+    <h3 id="m-title">Termos</h3>
+    <div class="msub" id="m-sub">Condições da oferta</div>
+    <div class="mbody" id="m-body"></div>
+  </div>
+</div>
+
+<div class="overlay" id="authOverlay">
+  <div class="modal" style="width:min(380px,100%)">
+    <button class="close" onclick="closeOverlay('authOverlay')">×</button>
+    <h3>Acesso restrito</h3>
+    <div class="msub">Introduz a senha para abrir o painel</div>
+    <form class="auth-form" id="authForm" onsubmit="return checkAuth(event)">
+      <input type="password" id="authPass" class="auth-input" placeholder="Senha" autocomplete="current-password">
+      <div class="auth-err" id="authErr"></div>
+      <button type="submit" class="btn primary">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-head">
+      <h2>Painel Admin</h2>
+      <button class="close" onclick="closeOverlay('adminOverlay')">×</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-note" id="adminNote"></div>
+      <div class="admin-section">
+        <h3>Tema da aplicação</h3>
+        <div class="theme-swatches" id="themeSwatches">
+          <button class="theme-swatch" data-theme="neon"   style="--swatch:#00e676" title="Neon"></button>
+          <button class="theme-swatch" data-theme="ocean"  style="--swatch:#00b8d4" title="Ocean"></button>
+          <button class="theme-swatch" data-theme="royal"  style="--swatch:#a855f7" title="Royal"></button>
+          <button class="theme-swatch" data-theme="sunset" style="--swatch:#ff6b35" title="Sunset"></button>
+          <button class="theme-swatch" data-theme="light"  style="--swatch:#0a7c5b;background:#f4f7fb" title="Light"></button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>WhatsApp</h3>
+        <label class="admin-label">Link do grupo (https://chat.whatsapp.com/...) ou número com código do país
+          <input type="text" id="adminWA" placeholder="https://chat.whatsapp.com/... ou 258840000000">
+        </label>
+      </div>
+
+      <div class="admin-section">
+        <h3>Vídeo (por cima do comparador)</h3>
+        <div class="admin-platform">
+          <label class="admin-label">Link do vídeo: MP4 direto, YouTube ou Google Drive (vazio mostra "Vídeo em breve")
+            <input type="text" id="adminVidSrc" placeholder="https://.../video.mp4">
+          </label>
+          <label class="admin-label">Imagem de capa (opcional)
+            <input type="text" id="adminVidPoster" placeholder="https://.../capa.jpg">
+          </label>
+          <label class="admin-label">Título por cima do vídeo (opcional)
+            <input type="text" id="adminVidTitle" placeholder="Vê como funciona">
+          </label>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Bots à venda (topo)</h3>
+        <div id="adminBots"></div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.5">Sem link de compra, o botão "Comprar" abre o teu WhatsApp (se puseres um número) com a mensagem do pedido.</div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Plataformas</h3>
+        <div id="adminPlatforms"></div>
+        <button class="btn ghost" style="margin:12px 0 0" onclick="resetAccounts()">Recomeçar teste: apagar os cliques em "Criar conta" deste navegador</button>
+      </div>
+
+      <div class="admin-section">
+        <h3>Depoimentos (um por linha · Nome | Localização | Texto)</h3>
+        <label class="admin-label">
+          <textarea id="adminTests" rows="8" placeholder="Nome | Cidade, País | Texto do depoimento"></textarea>
+        </label>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5">
+          Publica apenas depoimentos reais, com autorização do cliente. Deixa vazio para esconder a secção.
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button class="btn ghost" style="color:#ff8899;border-color:rgba(255,136,153,.3);margin:0" onclick="resetAdmin()">Voltar ao publicado</button>
+        <button class="btn ghost" style="margin:0" onclick="saveAdmin()">Guardar</button>
+        <button class="btn primary" style="margin:0" onclick="downloadSite()">Descarregar index.html</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Instruções para instalar a app -->
+<div class="overlay" id="installOverlay">
+  <div class="modal inst-modal">
+    <button class="close" onclick="closeOverlay('installOverlay')">×</button>
+    <h3>Instalar a Promora</h3>
+    <div class="msub" id="instSub">Segue estes passos no teu dispositivo</div>
+    <div class="mbody" id="instBody"></div>
+  </div>
+</div>
+
+<!-- Contador do bónus (abre ao clicar em "Criar conta") -->
+<div class="overlay" id="bonusOverlay">
+  <div class="modal bonus-modal" id="bonusModal">
+    <button class="close" onclick="closeOverlay('bonusOverlay')">×</button>
+    <div class="bm-head">
+      <div class="bm-logo" id="bmLogo">A</div>
+      <div>
+        <div class="bm-kicker">Bónus de boas-vindas</div>
+        <h3 id="bmTitle">300 MT na BetAlfa</h3>
+      </div>
+    </div>
+
+    <div class="bm-timer" id="bmTimer">
+      <div class="bm-tlabel" id="bmTLabel">Tempo para ativar o bónus</div>
+      <div class="bm-digits" role="timer" aria-live="off">
+        <div class="bm-seg"><span id="bmH">00</span><small>horas</small></div><b>:</b>
+        <div class="bm-seg"><span id="bmM">00</span><small>min</small></div><b>:</b>
+        <div class="bm-seg"><span id="bmS">00</span><small>seg</small></div>
+      </div>
+      <div class="bm-bar"><i id="bmBar"></i></div>
+      <div class="bm-exp" id="bmExp">Confirma no site da plataforma se a oferta ainda está disponível.</div>
+    </div>
+
+    <div class="bm-step">
+      <div class="bm-step-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+      <div>
+        <strong>Só tens de criar a tua conta</strong>
+        <span id="bmStepText">Conclui o registo no site da plataforma. Depois volta aqui e toca em Receber bónus antes de o tempo acabar.</span>
+      </div>
+    </div>
+
+    <div class="bm-terms" id="bmTerms"></div>
+
+    <button class="btn primary shine" id="bmOpen">Criar conta</button>
+    <button class="btn ghost bm-claim" id="bmClaim">Já criei a conta · Receber bónus</button>
+
+    <div class="bm-thanks">
+      <div class="bm-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+      <p><strong>Obrigado por escolheres a Promora!</strong>Ficamos felizes por te ajudar a encontrar o melhor bónus. Boa sorte e joga com responsabilidade.</p>
+    </div>
+    <div class="bm-foot">18+ · Aplicam-se os termos da plataforma</div>
+  </div>
+</div>
+
+<!-- Recusa: tentou receber o bónus sem criar conta primeiro -->
+<div class="overlay" id="refuseOverlay">
+  <div class="modal refuse-modal" id="refuseModal" role="alertdialog" aria-labelledby="rfTitle">
+    <button class="close" onclick="closeOverlay('refuseOverlay')">×</button>
+    <div class="rf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2.5"/></svg></div>
+    <div class="rf-kicker">Bónus bloqueado</div>
+    <h3 id="rfTitle">Primeiro, cria a tua conta</h3>
+    <p class="rf-text" id="rfText">Para receber o bónus tens de criar a conta primeiro.</p>
+    <div class="rf-steps">
+      <div class="rf-step now"><span>1</span>Criar conta</div>
+      <i class="rf-line"></i>
+      <div class="rf-step locked"><span>2</span>Receber bónus<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
+    </div>
+    <div class="rf-other" id="rfOther" hidden></div>
+    <button class="btn primary shine" id="rfGo">Criar conta</button>
+    <div class="rf-hint">Depois de criares a conta, volta e toca em <b>Receber bónus</b>.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     CONFIGURAÇÃO DA PROMORA  (bónus, links, WhatsApp, tema, depoimentos)
+     - No GitHub: abre o index.html, clica no lápis, muda só este bloco e "Commit changes".
+     - Ou no site: 5 cliques no logo > senha > edita > "Descarregar index.html"
+       e substitui o index.html no GitHub.
+     ============================================================ -->
+<script id="promora-config">
+/*@config-start*/
+window.PROMORA_CONFIG = {
+
+  // Tema do site: 'neon', 'ocean', 'royal', 'sunset' ou 'light'
+  theme: 'neon',
+
+  // Botão verde do WhatsApp: link do grupo (https://chat.whatsapp.com/...) ou número com código do país (ex.: '258840000000')
+  whatsapp: '',
+
+  // Vídeo por cima do comparador: link direto .mp4 (pode ser 'video.mp4' no mesmo GitHub), YouTube ou Google Drive.
+  // Vazio = aparece "Vídeo em breve"
+  video: {
+    src: '',
+    poster: '',                        // imagem de capa (opcional)
+    title: 'Vê como funciona'          // texto por cima do vídeo (opcional)
+  },
+
+  // 2 bots à venda no topo. Sem link de compra, o botão abre o teu WhatsApp (número) com a mensagem do pedido.
+  bots: [
+    { name: 'Bot Start', desc: 'Escreve aqui o que este bot faz.',          price: '250', unit: 'MT', accent: '#ffc83d', link: '' },
+    { name: 'Bot Pro',   desc: 'Uma linha curta sobre o que o bot inclui.', price: '250', unit: 'MT', accent: '#c084fc', link: '' }
+  ],
+
+  // As 3 plataformas (pela ordem em que aparecem no site)
+  platforms: [
+    {
+      name: 'BetAlfa',
+      tagline: 'Foco em futebol moçambicano',
+      logo: 'A',                       // 1 ou 2 letras
+      accent: '#00e676',               // cor da plataforma
+      bonus: '300',
+      unit: 'MT',
+      terms: ['Depósito mínimo 100 MT', 'Rollover 10× o bónus', 'Válido 7 dias após ativação'],
+      signup: '',                      // link do botão "Criar conta"
+      link: '',                        // link do botão "Receber bónus"
+      timer: '00:15:00'                // contagem depois de "Criar conta" (HH:MM:SS); '00:00:00' = sem contagem
+    },
+    {
+      name: 'BetBeta',
+      tagline: 'Cassino e slots',
+      logo: 'B',
+      accent: '#00b0ff',
+      bonus: '500',
+      unit: 'MT',
+      terms: ['Depósito mínimo 100 MT', 'Rollover 15× o bónus', 'Válido 14 dias após ativação'],
+      signup: '',
+      link: '',
+      timer: '00:15:00'
+    },
+    {
+      name: 'BetGama',
+      tagline: 'Odds altas em directos',
+      logo: 'C',
+      accent: '#ff9100',
+      bonus: '400',
+      unit: 'MT',
+      terms: ['Depósito mínimo 100 MT', 'Rollover 12× o bónus', 'Válido 10 dias após ativação'],
+      signup: '',
+      link: '',
+      timer: '00:15:00'
+    }
+  ],
+
+  // Depoimentos (só reais, com autorização). Apaga tudo entre [ e ] para esconder a secção.
+  testimonials: [
+    { name: 'Cliente A', loc: 'Maputo, Moçambique',    text: 'O depoimento do teu cliente aparece aqui, nas palavras dele, depois de ele autorizar a publicação.' },
+    { name: 'Cliente B', loc: 'Beira, Moçambique',     text: 'Textos curtos também ficam bem.' },
+    { name: 'Cliente C', loc: 'Nampula, Moçambique',   text: 'Este espaço aguenta opiniões mais longas: o cartão ajusta a altura sozinho, por isso um comentário detalhado lê-se bem no telemóvel sem nada cortado.' },
+    { name: 'Cliente D', loc: 'Matola, Moçambique',    text: 'Nome, cidade e texto entram aqui, um cliente por linha.' },
+    { name: 'Cliente E', loc: 'Quelimane, Moçambique', text: 'As iniciais do nome formam o avatar, com uma cor diferente em cada cartão.' },
+    { name: 'Cliente F', loc: 'Tete, Moçambique',      text: 'Quando tiveres depoimentos reais, ocupam estes lugares com o mesmo visual.' }
+  ]
+};
+/*@config-end*/
+</script>
+
+<script>
+/* cópia da página tal como foi carregada (usada para "Descarregar index.html" quando abres o ficheiro no computador) */
+const PAGE_SNAPSHOT = (() => {
+  try{
+    const c = document.documentElement.cloneNode(true);
+    c.querySelectorAll('[data-dyn]').forEach(n => n.remove());
+    return '<!DOCTYPE html>\n' + c.outerHTML + '\n';
+  }catch(e){ return ''; }
+})();
+document.documentElement.classList.add('js');
+if(!window.PROMORA_CONFIG) console.warn('Promora: o bloco de configuração tem um erro. A usar os valores de reserva.');
+/* Valores de reserva: só são usados se o bloco de configuração (no topo) tiver um erro. */
+const FALLBACK_CONFIG = {
+  theme: 'neon',
+  whatsapp: '',
+  video: { src:'', poster:'', title:'Vê como funciona' },
+  bots: [
+    { name:'Bot Start', desc:'Escreve aqui o que este bot faz.', price:'250', unit:'MT', accent:'#ffc83d', link:'' },
+    { name:'Bot Pro', desc:'Uma linha curta sobre o que o bot inclui.', price:'250', unit:'MT', accent:'#c084fc', link:'' }
+  ],
+  platforms: [
+    { name:'BetAlfa', tagline:'Foco em futebol moçambicano', logo:'A', accent:'#00e676', bonus:'300', unit:'MT', terms:['Depósito mínimo 100 MT','Rollover 10× o bónus','Válido 7 dias após ativação'], link:'', signup:'', timer:'00:15:00' },
+    { name:'BetBeta', tagline:'Cassino e slots', logo:'B', accent:'#00b0ff', bonus:'500', unit:'MT', terms:['Depósito mínimo 100 MT','Rollover 15× o bónus','Válido 14 dias após ativação'], link:'', signup:'', timer:'00:15:00' },
+    { name:'BetGama', tagline:'Odds altas em directos', logo:'C', accent:'#ff9100', bonus:'400', unit:'MT', terms:['Depósito mínimo 100 MT','Rollover 12× o bónus','Válido 10 dias após ativação'], link:'', signup:'', timer:'00:15:00' }
+  ],
+  testimonials: []
+};
+
+const clone = o => JSON.parse(JSON.stringify(o));
+function normalizeConfig(c){
+  const base = clone(FALLBACK_CONFIG);
+  c = (c && typeof c === 'object') ? clone(c) : base;
+  c.theme = c.theme || 'neon';
+  c.whatsapp = c.whatsapp || '';
+  c.video = Object.assign({ src:'', poster:'', title:'' }, (c.video && typeof c.video === 'object') ? c.video : base.video);
+  if(!Array.isArray(c.bots) || c.bots.length !== 2) c.bots = base.bots;
+  c.bots = c.bots.map((b, i) => Object.assign({ name:'Bot ' + (i+1), desc:'', price:'250', unit:'MT', accent:'#ffc83d', link:'' }, b));
+  if(!Array.isArray(c.platforms) || c.platforms.length !== 3) c.platforms = base.platforms;
+  c.platforms = c.platforms.map(p => Object.assign(
+    { name:'', tagline:'', logo:'', accent:'#00e676', bonus:'', unit:'', terms:[], link:'', signup:'', timer:'00:00:00' }, p));
+  if(!Array.isArray(c.testimonials)) c.testimonials = [];
+  return c;
+}
+const DEFAULT_CONFIG = normalizeConfig(window.PROMORA_CONFIG || FALLBACK_CONFIG);
+
+/* O painel admin guarda um rascunho só neste navegador. Para todos verem, descarrega o index.html e põe-no no GitHub. */
+const DRAFT_KEY = 'promora_draft';
+const THEME_KEY = 'promora_theme';                 // tema escolhido por cada visitante
+const OLD_KEYS  = ['promora_v1', 'palpite_v1'];   // versões anteriores guardavam tudo aqui
+
+/* Senha do painel guardada só como impressão digital SHA-256 (o código fica público no GitHub).
+   Para trocar a senha: abre o site, abre a consola do navegador (F12), escreve
+   await promoraHash('a tua nova senha')   e cola aqui o resultado. */
+const PASSWORD_HASH = '60439a1ff49900b3e9d9fa367ec8d5b4b373ecf4b9e58ae9174d97d579a00b62';
+
+let CONFIG = loadConfig();
+
+function loadConfig(){
+  try{
+    let draft = localStorage.getItem(DRAFT_KEY);
+    if(!draft){
+      // passa o que estava guardado pela versão anterior para rascunho (só no navegador de quem usou o painel)
+      for(const k of OLD_KEYS){
+        const raw = localStorage.getItem(k);
+        if(!raw) continue;
+        const old = JSON.parse(raw);
+        if(old && Array.isArray(old.platforms) && old.platforms.length === 3){
+          old.platforms.forEach(pl => { pl.terms = (pl.terms || []).map(t => t.replace(/^Depósito mínimo\s+\d+/i, 'Depósito mínimo 100')); });
+          if(!Array.isArray(old.testimonials) || old.testimonials.some(t => /^Exemplo [A-Z]$/.test((t && t.name) || ''))) old.testimonials = clone(DEFAULT_CONFIG.testimonials);
+          const changed = old.whatsapp || old.platforms.some((pl,i) =>
+            pl.link || pl.signup || pl.name !== DEFAULT_CONFIG.platforms[i].name || pl.bonus !== DEFAULT_CONFIG.platforms[i].bonus);
+          if(changed){ draft = JSON.stringify(old); localStorage.setItem(DRAFT_KEY, draft); }
+        }
+        break;
+      }
+      OLD_KEYS.forEach(k => localStorage.removeItem(k));
+    }
+    if(draft){
+      const d = normalizeConfig(JSON.parse(draft));
+      if(sameConfig(d, DEFAULT_CONFIG)){ clearDraft(); return clone(DEFAULT_CONFIG); }   // já foi publicado
+      return d;
+    }
+  }catch(e){}
+  return clone(DEFAULT_CONFIG);
+}
+function canonConfig(c){
+  return JSON.stringify({
+    theme: c.theme, whatsapp: c.whatsapp,
+    video: [c.video.src, c.video.poster, c.video.title],
+    bots: c.bots.map(b => [b.name, b.desc, b.price, b.unit, b.accent, b.link]),
+    platforms: c.platforms.map(p => [p.name, p.tagline, p.logo, p.accent, p.bonus, p.unit, p.terms, p.link, p.signup, p.timer]),
+    testimonials: c.testimonials.map(t => [t.name, t.loc, t.text])
+  });
+}
+function sameConfig(a, b){ try{ return canonConfig(a) === canonConfig(b); }catch(e){ return false; } }
+function hasDraft(){ try{ return !!localStorage.getItem(DRAFT_KEY); }catch(e){ return false; } }
+function saveDraft(c){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(c)); }catch(e){} }
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),3200); }
+
+/* ---------- PLATAFORMAS ---------- */
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+const ICON_LOCK = '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+const ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg>';
+const ICON_GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+
+function render(){
+  renderBots();
+  renderVideo();
+  const P = CONFIG.platforms;
+
+  /* retângulos de acesso rápido no topo */
+  const quick = document.getElementById('quickGrid');
+  quick.innerHTML = P.map((p,i)=>`
+    <div class="qcard" data-p="${i}" style="--c:${esc(p.accent)};--i:${i}">
+      <div class="q-top">
+        <div class="q-logo">${esc(p.logo || p.name[0] || '·')}</div>
+        <div class="q-info">
+          <div class="q-name">${esc(p.name)}</div>
+          <div class="q-bonus">Bónus <b>${esc(p.bonus)} ${esc(p.unit)}</b></div>
+        </div>
+        <div class="q-rank">#${i+1}</div>
+      </div>
+      <div class="q-actions">
+        <button class="qbtn b-signup shine" data-b="${i}" style="--sd:${(i*.6).toFixed(1)}s">
+          <span class="st when-todo"><span class="n">1</span>Criar conta</span>
+          <span class="st when-done">${ICON_CHECK}Conta criada</span>
+        </button>
+        <button class="qbtn b-bonus shine" data-b="${i}" style="--sd:${(i*.6).toFixed(1)}s">
+          <span class="st when-todo">${ICON_LOCK}Receber bónus</span>
+          <span class="st when-done">${ICON_GIFT}Receber bónus</span>
+        </button>
+      </div>
+      ${countdownHTML(i)}
+    </div>
+  `).join('');
+
+  /* cartões completos */
+  const grid = document.getElementById('platformGrid');
+  grid.innerHTML = P.map((p,i)=>`
+    <article class="pcard" data-p="${i}" style="--c:${esc(p.accent)};--i:${i}">
+      <span class="pc-glare" aria-hidden="true"></span>
+      <div class="pc-top">
+        <div class="logo">${esc(p.logo || p.name[0] || '·')}</div>
+        <div class="pc-badge">#${i+1}</div>
+      </div>
+      <h3 class="pc-title">${esc(p.name)}</h3>
+      <div class="pc-sub">${esc(p.tagline)}</div>
+      <div class="bonus">
+        <div>
+          <div class="lbl">Bónus de boas-vindas</div>
+          <div class="val"><span class="count" data-to="${esc(p.bonus)}">${esc(p.bonus)}</span><small>${esc(p.unit)}</small></div>
+        </div>
+        <div class="tag">Novos clientes</div>
+      </div>
+      <ul class="terms">${p.terms.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      ${countdownHTML(i)}
+      <div class="pc-actions">
+        <button class="btn step b-signup shine" style="--sd:${(i*.7+.3).toFixed(1)}s" data-b="${i}">
+          <span class="st when-todo"><span class="n">1</span>Criar conta</span>
+          <span class="st when-done">${ICON_CHECK}Conta criada na ${esc(p.name)}</span>
+        </button>
+        <button class="btn step b-bonus shine" style="--sd:${(i*.7+.3).toFixed(1)}s" data-b="${i}">
+          <span class="st when-todo"><span class="n">2</span>Receber apostas grátis${ICON_LOCK}</span>
+          <span class="st when-done">${ICON_GIFT}Receber apostas grátis</span>
+        </button>
+      </div>
+      <button class="btn ghost" data-terms="${i}">Ver termos completos</button>
+    </article>
+  `).join('');
+  grid.querySelectorAll('[data-terms]').forEach(b=> b.onclick=()=>openTerms(+b.dataset.terms));
+
+  document.querySelectorAll('.b-signup[data-b]').forEach(b => b.onclick = () => openBonusFlow(+b.dataset.b));
+  document.querySelectorAll('.b-bonus[data-b]').forEach(b => b.onclick = () => claimBonus(+b.dataset.b, b));
+  updateStates();
+  revealCards();
+}
+
+/* faixa com o contador (só aparece na plataforma onde a pessoa clicou em "Criar conta") */
+function countdownHTML(i){
+  return `<div class="cd-strip" data-cd="${i}" hidden>
+        <div class="cd-ico">${ICON_CLOCK}</div>
+        <div class="cd-txt"><small>Passo 1 feito</small><span>Tempo para receber o bónus</span></div>
+        <div class="cd-time" role="timer" aria-live="off">00:00:00</div>
+        <i class="cd-bar"></i>
+      </div>`;
+}
+
+/* ---------- BOTS À VENDA ---------- */
+const ICON_BOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V6"/><circle cx="12" cy="2.6" r="1.1" fill="currentColor" stroke="none"/><rect x="4" y="6" width="16" height="13" rx="4"/><circle class="eye" cx="9" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle class="eye" cx="15" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M9.5 15.8h5"/><path d="M2 11v4M22 11v4"/></svg>';
+const ICON_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.6 11.2a1.5 1.5 0 0 0 1.5 1.1h8.3a1.5 1.5 0 0 0 1.5-1.2l1.4-6.6H6.6"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+
+function renderBots(){
+  const g = document.getElementById('botsGrid');
+  g.innerHTML = CONFIG.bots.map((b, i) => `
+    <div class="bot" style="--c:${esc(b.accent)};--i:${i}">
+      <div class="bot-ic">${ICON_BOT}</div>
+      <div class="bot-tx">
+        <div class="bot-name">${esc(b.name)}</div>
+        ${b.desc ? `<div class="bot-desc">${esc(b.desc)}</div>` : ''}
+      </div>
+      <div class="bot-bt">
+        <div class="bot-price">${esc(b.price)}<small>${esc(b.unit)}</small></div>
+        <button class="bot-buy shine" data-bot="${i}" style="--sd:${(i * .9 + .4).toFixed(1)}s">${ICON_CART}Comprar</button>
+      </div>
+    </div>`).join('');
+  g.querySelectorAll('[data-bot]').forEach(btn => btn.onclick = () => buyBot(+btn.dataset.bot));
+}
+/* "Comprar": abre o link de compra; sem link, abre o WhatsApp (número) com a mensagem do pedido */
+function buyBot(i){
+  const b = CONFIG.bots[i];
+  const link = (b.link || '').trim();
+  if(/^https?:\/\//i.test(link)){ window.open(link, '_blank', 'noopener'); return; }
+  const wa = (CONFIG.whatsapp || '').trim();
+  const num = /^https?:|whatsapp\.com/i.test(wa) ? '' : wa.replace(/\D/g, '');
+  if(num){
+    const msg = `Olá! Quero comprar o ${b.name} (${b.price} ${b.unit}).`;
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    return;
+  }
+  const group = waTarget(wa);
+  if(group){ window.open(group, '_blank', 'noopener'); return; }
+  showToast('Compra disponível em breve.');
+}
+
+/* ---------- VÍDEO ---------- */
+function videoSource(src){
+  src = String(src || '').trim();
+  if(!src || /^(javascript|vbscript|data:text)/i.test(src)) return null;
+  let m = src.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i);
+  if(m) return { kind:'youtube', id:m[1], vertical:/\/shorts\//i.test(src) };
+  m = src.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/i);
+  if(m) return { kind:'drive', id:m[1] };
+  return { kind:'file', url:src };
+}
+function renderVideo(){
+  const v = CONFIG.video || {};
+  const frame = document.getElementById('vidFrame');
+  frame.style.removeProperty('--ar');
+  const s = videoSource(v.src);
+  const play = `<span class="vid-play">${ICON_PLAY}</span>`;
+  const empty = (big, small) => `<div class="vid-empty">${play}<b>${esc(big)}</b><span>${esc(small)}</span></div>`;
+  if(!s){ frame.innerHTML = empty(v.title || 'Vídeo em breve', v.title ? 'Vídeo em breve' : 'Fica atento, já vem aí.'); return; }
+
+  const cover = `<button class="vid-cover" type="button" aria-label="Ver vídeo"><span class="vid-badge"><i></i>Vídeo</span>${play}${v.title ? `<span class="vid-title">${esc(v.title)}</span>` : ''}</button>`;
+
+  if(s.kind === 'file'){                     // vídeo HTML5
+    frame.innerHTML = `<video playsinline preload="metadata"></video>${cover}`;
+    const video = frame.querySelector('video'), btn = frame.querySelector('.vid-cover');
+    if(v.poster) video.poster = v.poster;
+    video.src = s.url + (!v.poster && !s.url.includes('#') ? '#t=0.1' : '');   // mostra a 1.ª imagem como capa
+    video.addEventListener('loadedmetadata', () => {
+      if(video.videoWidth && video.videoHeight) frame.style.setProperty('--ar', `${video.videoWidth} / ${video.videoHeight}`);
+    });
+    video.addEventListener('play', () => { btn.classList.add('gone'); video.controls = true; });
+    video.addEventListener('error', () => { frame.innerHTML = empty('Não foi possível carregar o vídeo', 'Tenta novamente mais tarde.'); });
+    btn.onclick = () => { btn.classList.add('gone'); video.controls = true; const pr = video.play(); if(pr) pr.catch(() => {}); };
+    return;
+  }
+
+  /* YouTube / Google Drive: o leitor só carrega quando a pessoa toca (poupa dados) */
+  if(s.vertical) frame.style.setProperty('--ar', '9 / 16');
+  const thumb = v.poster || (s.kind === 'youtube' ? `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg` : '');
+  frame.innerHTML = (thumb ? '<img class="vid-poster" alt="">' : '<div class="vid-empty"></div>') + cover;
+  if(thumb) frame.querySelector('img').src = thumb;
+  frame.querySelector('.vid-cover').onclick = () => {
+    const f = document.createElement('iframe');
+    f.src = s.kind === 'youtube'
+      ? `https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1`
+      : `https://drive.google.com/file/d/${s.id}/preview`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = v.title || 'Vídeo';
+    frame.innerHTML = '';
+    frame.appendChild(f);
+  };
+}
+
+/* cartões entram ao aparecer no ecrã + valor do bónus a contar */
+let cardObserver = null;
+function revealCards(){
+  const cards = document.querySelectorAll('.pcard');
+  if(cardObserver) cardObserver.disconnect();
+  if(REDUCED || !('IntersectionObserver' in window)){ cards.forEach(c=>c.classList.add('in')); return; }
+  cardObserver = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const card = en.target;
+      card.classList.add('in');
+      const i = parseFloat(card.style.getPropertyValue('--i')) || 0;
+      setTimeout(()=> countUp(card.querySelector('.count')), i*130 + 150);
+      cardObserver.unobserve(card);
+    });
+  },{threshold:.18});
+  cards.forEach(c=>cardObserver.observe(c));
+}
+function countUp(el){
+  if(!el) return;
+  const raw = (el.dataset.to || '').trim();
+  if(!/^\d+([.,]\d+)?$/.test(raw)) return;          // só anima se for número simples
+  const comma = raw.includes(',');
+  const dec = (raw.split(/[.,]/)[1] || '').length;
+  const target = parseFloat(raw.replace(',','.'));
+  const dur = 1200, t0 = performance.now();
+  const fmt = v => { const s = v.toFixed(dec); return comma ? s.replace('.',',') : s; };
+  (function step(now){
+    const k = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(target * eased);
+    if(k < 1) requestAnimationFrame(step); else el.textContent = raw;
+  })(t0);
+}
+
+/* ---------- CARROSSEL DE DEPOIMENTOS ---------- */
+const AV_COLORS = ['var(--accent)','#ffb300','#38bdf8','#f472b6','#a78bfa','#fb923c'];
+const ICON_STAR  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.8 6.35.75-4.7 4.35 1.25 6.3L12 16.9l-5.65 3.1 1.25-6.3-4.7-4.35 6.35-.75z"/></svg>';
+const ICON_QUOTE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 5C6 6.4 3.5 9.6 3.5 13.6V19h6.2v-6.2H6.6c0-2.4 1.4-4.5 3.8-5.6L9.5 5zm10 0c-3.5 1.4-6 4.6-6 8.6V19h6.2v-6.2h-3.1c0-2.4 1.4-4.5 3.8-5.6L19.5 5z"/></svg>';
+const ICON_PIN   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+const TST = {
+  idx: 0,
+  total: 0,
+  delay: 3000,   // 3 segundos por cartão
+  elapsed: 0,
+  last: 0,
+  paused: false,
+  raf: 0,
+  settleT: 0,
+  resumeT: 0
+};
+const stage  = document.getElementById('tstStage');
+const dotsEl = document.getElementById('tstDots');
+const pad2 = n => String(n).padStart(2,'0');
+
+function renderTestimonials(){
+  const list = CONFIG.testimonials;
+  TST.total = list.length; TST.idx = 0; TST.elapsed = 0;
+  clearTimeout(TST.settleT);
+
+  document.querySelector('section.testimonials').hidden = !list.length;   // sem depoimentos, a secção esconde-se
+  if(!list.length){
+    stage.innerHTML = '';
+    dotsEl.innerHTML = '';
+    return;
+  }
+
+  stage.innerHTML = list.map((t,i)=>{
+    const initials = (t.name||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase() || '?';
+    return `
+      <article class="tcard" style="--av:${AV_COLORS[i % AV_COLORS.length]}">
+        <div class="tcard-top">
+          <div class="tq">${ICON_QUOTE}</div>
+          <div class="tstars" aria-label="5 de 5 estrelas">${ICON_STAR.repeat(5)}</div>
+        </div>
+        <div class="tbody"><p class="ttext">${esc(t.text)}</p></div>
+        <div class="tdiv"></div>
+        <div class="tauthor">
+          <div class="tavatar"><span>${esc(initials)}</span></div>
+          <div class="tmeta">
+            <div class="tname">${esc(t.name)}</div>
+            <div class="tloc">${ICON_PIN}${esc(t.loc)}</div>
+          </div>
+          <div class="tidx"><b>${pad2(i+1)}</b> / ${pad2(list.length)}</div>
+        </div>
+      </article>`;
+  }).join('');
+
+  dotsEl.innerHTML = list.map((_,i)=>`<button class="tst-dot" data-td="${i}" aria-label="Depoimento ${i+1}"></button>`).join('');
+  dotsEl.querySelectorAll('[data-td]').forEach(d=> d.onclick = ()=> tstGo(+d.dataset.td));
+
+  layoutCards(-1);
+  if(!TST.raf){ TST.last = performance.now(); TST.raf = requestAnimationFrame(tstLoop); }
+}
+
+/* posiciona cada cartão na pilha: activo, atrás (1 e 2), a sair ou escondido */
+function layoutCards(outIdx){
+  const cards = stage.querySelectorAll('.tcard');
+  const n = TST.total;
+  cards.forEach((c,i)=>{
+    const rel = (i - TST.idx + n) % n;
+    let cls = '';
+    if(rel === 0) cls = 'is-active';
+    else if(i === outIdx) cls = 'is-out';
+    else if(rel === 1) cls = 'is-next';
+    else if(rel === 2) cls = 'is-next2';
+    c.classList.remove('is-active','is-next','is-next2','is-out');
+    if(cls) c.classList.add(cls);
+    c.setAttribute('aria-hidden', rel === 0 ? 'false' : 'true');
+  });
+  dotsEl.querySelectorAll('.tst-dot').forEach((d,i)=>{
+    d.classList.toggle('on', i === TST.idx);
+    d.style.setProperty('--p', 0);
+  });
+}
+
+function tstGo(target, dir){
+  const n = TST.total; if(n < 2) return;
+  const next = ((target % n) + n) % n;
+  if(next === TST.idx) return;
+  if(dir === undefined) dir = ((next - TST.idx + n) % n) <= n/2 ? 1 : -1;
+
+  const prev = TST.idx;
+  clearTimeout(TST.settleT);
+  TST.idx = next;
+  TST.elapsed = 0;
+
+  if(dir > 0){
+    // o cartão actual sai pela esquerda, o seguinte sobe para a frente
+    layoutCards(prev);
+  } else {
+    // ao voltar, o cartão entra pela esquerda (inverso da saída)
+    const c = stage.querySelectorAll('.tcard')[next];
+    c.style.transition = 'none';
+    c.classList.remove('is-active','is-next','is-next2');
+    c.classList.add('is-out');
+    void c.offsetWidth;
+    c.style.transition = '';
+    layoutCards(-1);
+  }
+  // depois da saída, o cartão volta para o fundo da pilha
+  TST.settleT = setTimeout(()=> layoutCards(-1), 650);
+}
+function tstStep(d){ tstGo(TST.idx + d, d); }
+
+/* relógio único: avança a cada 3s e enche a barra do ponto activo */
+function tstLoop(now){
+  const dt = Math.min(100, now - TST.last);
+  TST.last = now;
+  if(TST.total > 1 && !TST.paused && !document.querySelector('.overlay.open')){
+    TST.elapsed += dt;
+    if(TST.elapsed >= TST.delay) tstStep(1);
+  }
+  const dot = dotsEl.querySelector('.tst-dot.on');
+  if(dot) dot.style.setProperty('--p', Math.min(1, TST.elapsed / TST.delay).toFixed(3));
+  TST.raf = requestAnimationFrame(tstLoop);
+}
+
+/* pausa com o rato por cima (só rato, não toque) */
+stage.addEventListener('pointerenter', e=>{ if(e.pointerType === 'mouse') TST.paused = true; });
+stage.addEventListener('pointerleave', e=>{ if(e.pointerType === 'mouse') TST.paused = false; });
+
+/* toque: pausa enquanto o dedo está no cartão + swipe */
+let tsx = 0, tsy = 0;
+stage.addEventListener('touchstart', e=>{
+  clearTimeout(TST.resumeT);
+  TST.paused = true;
+  tsx = e.touches[0].clientX; tsy = e.touches[0].clientY;
+},{passive:true});
+stage.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tsx;
+  const dy = e.changedTouches[0].clientY - tsy;
+  if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) tstStep(dx < 0 ? 1 : -1);
+  TST.resumeT = setTimeout(()=>{ TST.paused = false; }, 1200);
+},{passive:true});
+
+/* setas */
+document.getElementById('tstNext').onclick = ()=> tstStep(1);
+document.getElementById('tstPrev').onclick = ()=> tstStep(-1);
+
+/* teclado */
+document.addEventListener('keydown', e=>{
+  if(document.querySelector('.overlay.open')) return;
+  if(e.target && e.target.matches && e.target.matches('input,textarea')) return;
+  if(e.key === 'ArrowRight') tstStep(1);
+  if(e.key === 'ArrowLeft')  tstStep(-1);
+});
+
+/* ---------- CTA / TERMOS ---------- */
+/* kind: 'signup' (Criar conta) usa o link de registo; 'bonus' usa o link do bónus. Se faltar um, usa o outro. */
+function platformUrl(p, kind){
+  const url = ((kind === 'signup' ? (p.signup || p.link) : (p.link || p.signup)) || '').trim();
+  return /^https?:\/\//i.test(url) ? url : '';
+}
+function openPlatform(i, kind){
+  const url = platformUrl(CONFIG.platforms[i], kind);
+  if(url){ window.open(url,'_blank','noopener'); return true; }
+  showToast('Link disponível em breve.');
+  return false;
+}
+/* ---------- PRIMEIRO CRIAR CONTA, DEPOIS RECEBER BÓNUS ---------- */
+/* Guarda, neste navegador, em que plataformas a pessoa já clicou em "Criar conta" e quando. */
+const ACCT_KEY = 'promora_contas';
+try{ localStorage.removeItem('promora_timers'); }catch(e){}   // formato antigo
+function loadAccts(){ try{ return JSON.parse(localStorage.getItem(ACCT_KEY)) || {}; }catch(e){ return {}; } }
+function saveAccts(){ try{ localStorage.setItem(ACCT_KEY, JSON.stringify(ACCTS)); }catch(e){} }
+let ACCTS = loadAccts();
+
+function parseHMS(s){
+  const m = String(s || '').trim().match(/^(\d{1,3}):([0-5]?\d):([0-5]?\d)$/);
+  return m ? ((+m[1]) * 3600 + (+m[2]) * 60 + (+m[3])) * 1000 : 0;
+}
+function fmtHMS(ms){
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  return [Math.floor(sec / 3600), Math.floor(sec % 3600 / 60), sec % 60].map(v => String(v).padStart(2, '0')).join(':');
+}
+function accountOf(i){
+  const r = ACCTS[i], p = CONFIG.platforms[i];
+  return (r && p && r.n === p.name) ? r : null;
+}
+function hasAccount(i){ return !!accountOf(i); }
+function markAccount(i){
+  if(accountOf(i)) return;                       // o prazo não recomeça se clicar outra vez
+  ACCTS[i] = { n: CONFIG.platforms[i].name, at: Date.now() };
+  saveAccts();
+}
+function deadline(i){
+  const r = accountOf(i), dur = parseHMS(CONFIG.platforms[i].timer);
+  return (r && dur) ? { end: r.at + dur, dur } : null;
+}
+function resetAccounts(){
+  ACCTS = {};
+  try{ localStorage.removeItem(ACCT_KEY); }catch(e){}
+  updateStates();
+  showToast('Cliques em "Criar conta" apagados neste navegador.');
+}
+
+/* liga/desliga o estado "conta criada" e o contador em cada plataforma, sem refazer os cartões */
+let cdIv = 0;
+function updateStates(){
+  CONFIG.platforms.forEach((p, i) => {
+    const done = hasAccount(i), dl = deadline(i);
+    document.querySelectorAll(`.qcard[data-p="${i}"],.pcard[data-p="${i}"]`).forEach(card => {
+      card.classList.toggle('done', done);
+      const strip = card.querySelector('.cd-strip');
+      if(strip) strip.hidden = !dl;
+    });
+  });
+  clearInterval(cdIv);
+  if(tickStrips()) cdIv = setInterval(() => { if(!tickStrips()) clearInterval(cdIv); }, 500);
+}
+function tickStrips(){
+  let running = false;
+  document.querySelectorAll('.cd-strip[data-cd]').forEach(s => {
+    const dl = deadline(+s.dataset.cd);
+    if(!dl) return;
+    const left = Math.max(0, dl.end - Date.now());
+    const expired = left <= 0;
+    if(!expired) running = true;
+    const t = fmtHMS(left);
+    const time = s.querySelector('.cd-time');
+    if(time.textContent !== t) time.textContent = t;
+    s.querySelector('.cd-bar').style.width = (left / dl.dur * 100).toFixed(2) + '%';
+    if(s.classList.contains('expired') !== expired || !s.dataset.ready){
+      s.dataset.ready = '1';
+      s.classList.toggle('expired', expired);
+      s.querySelector('small').textContent = expired ? 'O prazo terminou' : 'Passo 1 feito';
+      s.querySelector('.cd-txt span').textContent = expired ? 'Confirma no site se a oferta continua' : 'Tempo para receber o bónus';
+    }
+  });
+  return running;
+}
+window.addEventListener('storage', e => { if(e.key === ACCT_KEY){ ACCTS = loadAccts(); updateStates(); } });
+
+/* mostra uma mensagem curta dentro do botão e depois volta ao normal */
+function flashBtn(btn, html, ms, after){
+  if(!btn){ if(after) after(); return; }
+  btn.dataset.busy = '1';
+  btn.classList.add('busy');
+  const old = btn.innerHTML;
+  btn.innerHTML = html;
+  setTimeout(() => {
+    btn.innerHTML = old;
+    btn.classList.remove('busy');
+    delete btn.dataset.busy;
+    if(after) after();
+  }, ms);
+}
+
+/* "Receber bónus": verifica primeiro se a pessoa já clicou em "Criar conta" nesta plataforma */
+function claimBonus(i, btn){
+  if(btn && btn.dataset.busy) return;
+  const p = CONFIG.platforms[i];
+  if(!hasAccount(i)){
+    flashBtn(btn, '<span class="st"><i class="spin"></i>A verificar…</span>', 650, () => openRefuse(i));
+    return;
+  }
+  flashBtn(btn, `<span class="st">${ICON_CHECK}Verificado</span>`, 1400);
+  const url = platformUrl(p, 'bonus');
+  if(!url){ showToast('Conta verificada. O link do bónus fica disponível em breve.'); return; }
+  window.open(url, '_blank', 'noopener');      // abre já, para o navegador não bloquear
+  const dl = deadline(i);
+  if(dl && Date.now() > dl.end) showToast('O contador terminou. Confirma no site se a oferta continua ativa.');
+}
+
+/* recusa: tentou receber o bónus sem criar conta */
+function openRefuse(i){
+  const p = CONFIG.platforms[i];
+  const modal = document.getElementById('refuseModal');
+  modal.style.setProperty('--c', p.accent || 'var(--accent)');
+  document.getElementById('rfText').innerHTML =
+    `Para receber o bónus${p.bonus ? ` de <b>${esc(p.bonus)} ${esc(p.unit)}</b>` : ''} da <b>${esc(p.name)}</b>, tens de criar a conta primeiro. Ainda não o fizeste nesta plataforma.`;
+  const others = CONFIG.platforms.map((q, j) => (j !== i && hasAccount(j)) ? `<b>${esc(q.name)}</b>` : null).filter(Boolean);
+  const other = document.getElementById('rfOther');
+  other.hidden = !others.length;
+  other.innerHTML = others.length ? `Já criaste conta na ${others.join(' e na ')}. Cada plataforma tem o seu próprio registo.` : '';
+  const go = document.getElementById('rfGo');
+  go.innerHTML = `${ICON_USER}Criar conta na ${esc(p.name)}`;
+  go.onclick = () => { closeOverlay('refuseOverlay'); openBonusFlow(i); };
+  openOverlay('refuseOverlay');
+  modal.classList.remove('shake'); void modal.offsetWidth; modal.classList.add('shake');
+}
+
+/* ---------- "CRIAR CONTA": abre o registo + mostra o contador ---------- */
+const bm = { i:-1, end:0, dur:0, iv:0, last:{} };
+function openBonusFlow(i){
+  const p = CONFIG.platforms[i];
+  const url = platformUrl(p, 'signup');
+  if(url) window.open(url, '_blank', 'noopener');   // abre o registo numa nova janela
+  markAccount(i);
+  updateStates();
+
+  const modal = document.getElementById('bonusModal');
+  modal.style.setProperty('--c', p.accent || 'var(--accent)');
+  document.getElementById('bmLogo').textContent = p.logo || p.name[0] || '·';
+  document.getElementById('bmTitle').textContent = `${p.bonus} ${p.unit} na ${p.name}`.trim();
+  const dl = deadline(i);
+  document.getElementById('bmStepText').textContent = dl
+    ? `Conclui o registo no site da ${p.name}. Depois volta aqui e toca em Receber bónus antes de o tempo acabar.`
+    : `Conclui o registo no site da ${p.name}. Depois volta aqui e toca em Receber bónus.`;
+  document.getElementById('bmTerms').innerHTML = (p.terms || []).length
+    ? '<div class="lbl">Condições da oferta</div>' + p.terms.map(t => `<em>${esc(t)}</em>`).join('')
+    : '';
+  const openBtn = document.getElementById('bmOpen');
+  openBtn.textContent = `Criar conta na ${p.name}`;
+  openBtn.onclick = () => openPlatform(i, 'signup');
+  const claimBtn = document.getElementById('bmClaim');
+  claimBtn.innerHTML = `${ICON_GIFT}Já criei a conta · Receber bónus`;
+  claimBtn.onclick = () => { closeOverlay('bonusOverlay'); claimBonus(i, null); };
+
+  bm.i = i;
+  bm.dur = dl ? dl.dur : 0;
+  bm.end = dl ? dl.end : 0;
+  bm.last = {};
+  document.getElementById('bmTimer').style.display = bm.dur ? '' : 'none';
+
+  openOverlay('bonusOverlay');
+  clearInterval(bm.iv);
+  if(bm.dur){ tickBonus(); bm.iv = setInterval(tickBonus, 250); }
+}
+
+function tickBonus(){
+  if(!document.getElementById('bonusOverlay').classList.contains('open')){ clearInterval(bm.iv); return; }
+  const left = Math.max(0, bm.end - Date.now());
+  const sec = Math.ceil(left / 1000);
+  const parts = { H: Math.floor(sec / 3600), M: Math.floor(sec % 3600 / 60), S: sec % 60 };
+  for(const k of ['H','M','S']){
+    const v = String(parts[k]).padStart(2,'0');
+    if(bm.last[k] !== v){
+      const el = document.getElementById('bm' + k);
+      el.textContent = v;
+      if(bm.last[k] !== undefined && !REDUCED){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+      bm.last[k] = v;
+    }
+  }
+  document.getElementById('bmBar').style.width = (bm.dur ? (left / bm.dur * 100) : 0).toFixed(2) + '%';
+  const box = document.getElementById('bmTimer');
+  const expired = left <= 0;
+  box.classList.toggle('expired', expired);
+  document.getElementById('bmTLabel').textContent = expired ? 'O prazo terminou' : 'Tempo para receber o bónus';
+  if(expired) clearInterval(bm.iv);
+}
+
+
+/* ---------- APP: INSTALAR (PWA) ---------- */
+let deferredPrompt = null;
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function detectDevice(){
+  const ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  if(/SamsungBrowser/i.test(ua)) return 'samsung';
+  if(/Android/i.test(ua)) return 'android';
+  if(/Firefox/i.test(ua)) return 'firefox';
+  return 'desktop';
+}
+const INSTALL_GUIDE = {
+  ios:     { title:'iPhone e iPad', steps:[
+             'Abre esta página no <b>Safari</b>.',
+             'Toca no botão <b>Partilhar</b> (o quadrado com a seta para cima).',
+             'Desce e escolhe <b>Adicionar ao ecrã principal</b>.',
+             'Toca em <b>Adicionar</b>. A Promora aparece no ecrã como uma app.'] },
+  android: { title:'Android (Chrome)', steps:[
+             'Toca no menu <b>⋮</b> no canto superior direito.',
+             'Escolhe <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.',
+             'Confirma em <b>Instalar</b>.'] },
+  samsung: { title:'Samsung Internet', steps:[
+             'Toca no menu <b>≡</b> na barra de baixo.',
+             'Escolhe <b>Adicionar página a</b> e depois <b>Ecrã principal</b>.',
+             'Confirma em <b>Adicionar</b>.'] },
+  desktop: { title:'Computador (Chrome ou Edge)', steps:[
+             'Clica no ícone de <b>instalar</b> no lado direito da barra de endereço.',
+             'Se não o vires, abre o menu <b>⋮</b> do navegador e procura <b>Instalar Promora</b>.',
+             'Confirma em <b>Instalar</b>. A app abre numa janela própria.'] },
+  firefox: { title:'Firefox', steps:[
+             'O Firefox no computador não instala apps web.',
+             'Abre esta página no <b>Chrome</b> ou no <b>Edge</b> e clica em <b>Baixar app</b>.'] }
+};
+function openInstallHelp(note){
+  const dev = detectDevice();
+  const g = INSTALL_GUIDE[dev];
+  const others = Object.entries(INSTALL_GUIDE).filter(([k]) => k !== dev);
+  document.getElementById('instSub').textContent = g.title;
+  document.getElementById('instBody').innerHTML = `
+    ${note ? `<p class="inst-note">${note}</p>` : ''}
+    <ol class="inst-steps">${g.steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol>
+    <details class="inst-other"><summary>Instruções para outros dispositivos</summary>
+      ${others.map(([,o]) => `<h4>${o.title}</h4>${o.steps.map(s => `<p>• ${s}</p>`).join('')}`).join('')}
+    </details>`;
+  openOverlay('installOverlay');
+}
+async function installApp(){
+  if(isStandalone()){ showToast('Já estás a usar a app da Promora.'); return; }
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{
+      const { outcome } = await deferredPrompt.userChoice;
+      if(outcome === 'accepted') showToast('A instalar a Promora…');
+    }catch(e){}
+    deferredPrompt = null;
+    return;
+  }
+  openInstallHelp();
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; showToast('App instalada! Já a podes abrir no teu ecrã.'); });
+
+/* ---------- APP: RECEBER ATUALIZAÇÕES (notificações) ---------- */
+/* Para enviar notificações a partir do teu servidor (push), preenche aqui:
+   vapidPublicKey = chave pública VAPID do teu serviço de push
+   saveUrl        = endereço do teu servidor que guarda a subscrição de cada pessoa */
+const PUSH = { vapidPublicKey: '', saveUrl: '' };
+const UPDATES_KEY = 'promora_updates';
+
+function updatesOn(){
+  try{ return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(UPDATES_KEY) === '1'; }
+  catch(e){ return false; }
+}
+function refreshUpdatesUI(){
+  const on = updatesOn();
+  document.querySelectorAll('.js-updates').forEach(b => {
+    b.classList.toggle('on', on);
+    b.title = on ? 'Atualizações ativas' : 'Receber atualizações';
+  });
+  document.querySelectorAll('.js-updates-label').forEach(l => l.textContent = on ? 'Atualizações ativas' : 'Receber atualizações');
+}
+async function notify(title, body){
+  const opts = { body, icon: window.PROMORA_ICON || undefined };
+  try{
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if(reg){ await reg.showNotification(title, opts); return; }
+  }catch(e){}
+  try{ new Notification(title, opts); }catch(e){}
+}
+function b64ToUint8(b64){
+  const pad = '='.repeat((4 - b64.length % 4) % 4);
+  const raw = atob((b64 + pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+async function subscribeToPush(){
+  if(!PUSH.vapidPublicKey || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  try{
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription() ||
+                await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ToUint8(PUSH.vapidPublicKey) });
+    if(PUSH.saveUrl) await fetch(PUSH.saveUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(sub) });
+  }catch(e){ console.warn('Push:', e); }
+}
+async function toggleUpdates(){
+  if(updatesOn()){
+    try{ localStorage.removeItem(UPDATES_KEY); }catch(e){}
+    refreshUpdatesUI();
+    showToast('Atualizações desativadas.');
+    return;
+  }
+  if(!('Notification' in window)){
+    if(detectDevice() === 'ios' && !isStandalone()){
+      openInstallHelp('No iPhone e iPad, as atualizações só funcionam com a app instalada. Instala primeiro e depois toca outra vez em <b>Receber atualizações</b> dentro da app.');
+    } else showToast('Este navegador não suporta notificações.');
+    return;
+  }
+  if(Notification.permission === 'denied'){ showToast('As notificações estão bloqueadas. Ativa-as nas definições do navegador.'); return; }
+  const perm = await Notification.requestPermission();
+  if(perm !== 'granted'){ showToast('Sem permissão, não te conseguimos avisar das novidades.'); return; }
+  try{ localStorage.setItem(UPDATES_KEY, '1'); }catch(e){}
+  refreshUpdatesUI();
+  showToast('Atualizações ativadas!');
+  notify('Atualizações ativadas', 'Vais receber aqui os novos bónus da Promora.');
+  subscribeToPush();
+}
+
+function initApp(){
+  if(isStandalone()) document.body.classList.add('standalone');
+  document.querySelectorAll('.js-install').forEach(b => b.addEventListener('click', installApp));
+  document.querySelectorAll('.js-updates').forEach(b => b.addEventListener('click', toggleUpdates));
+  refreshUpdatesUI();
+
+}
+function openTerms(i){
+  const p = CONFIG.platforms[i];
+  document.getElementById('m-title').textContent = p.name + ' — Termos do bónus';
+  document.getElementById('m-sub').textContent = 'Condições da oferta';
+  document.getElementById('m-body').innerHTML = `
+    <p><strong>Bónus:</strong> ${esc(p.bonus)} ${esc(p.unit)}</p>
+    <p>Requisitos:</p>
+    <ul>${p.terms.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <p>Apenas novos clientes · +18 · Joga com responsabilidade.</p>
+  `;
+  openOverlay('termsOverlay');
+}
+
+/* ---------- OVERLAYS ---------- */
+function openOverlay(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeOverlay(id){ document.getElementById(id).classList.remove('open'); if(!document.querySelector('.overlay.open')) document.body.style.overflow=''; }
+document.querySelectorAll('.overlay').forEach(o=> o.addEventListener('click', e=>{ if(e.target===o) closeOverlay(o.id); }));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id)); });
+
+/* ---------- TEMA ---------- */
+const THEME_CYCLE = ['neon','ocean','royal','sunset','light'];
+function applyTheme(name, remember){
+  document.body.setAttribute('data-theme', name);
+  if(remember){ try{ localStorage.setItem(THEME_KEY, name); }catch(e){} }
+}
+function startTheme(){
+  try{ const t = localStorage.getItem(THEME_KEY); if(THEME_CYCLE.includes(t)) return t; }catch(e){}
+  return CONFIG.theme;
+}
+document.getElementById('themeCycle').addEventListener('click', ()=>{
+  const i = THEME_CYCLE.indexOf(document.body.getAttribute('data-theme'));
+  applyTheme(THEME_CYCLE[(i+1)%THEME_CYCLE.length], true);
+});
+
+/* ---------- WHATSAPP ---------- */
+/* aceita link do grupo (chat.whatsapp.com/...) ou um número */
+function waTarget(v){
+  v = (v || '').trim();
+  if(/^https?:\/\//i.test(v)) return v;
+  if(/^chat\.whatsapp\.com\//i.test(v)) return 'https://' + v;
+  const num = v.replace(/\D/g,'');
+  return num ? 'https://wa.me/' + num : '';
+}
+function updateWA(){
+  const fab = document.getElementById('waFab');
+  fab.onclick = e => {
+    const url = waTarget(CONFIG.whatsapp);
+    if(!url){ e.preventDefault(); showToast('Grupo do WhatsApp disponível em breve.'); return; }
+    window.open(url, '_blank', 'noopener');
+  };
+}
+
+/* ---------- ADMIN (5 cliques no logo) ---------- */
+let clickCount=0, clickTimer=null;
+document.getElementById('brand').addEventListener('click', ()=>{
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(()=>{ clickCount=0; }, 1500);
+  if(clickCount>=5){
+    clickCount=0; clearTimeout(clickTimer);
+    openOverlay('authOverlay');
+    setTimeout(()=>document.getElementById('authPass')?.focus(), 120);
+  }
+});
+
+async function promoraHash(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+window.promoraHash = promoraHash;
+
+async function checkAuth(e){
+  e.preventDefault();
+  const pass = document.getElementById('authPass').value;
+  const err = document.getElementById('authErr');
+  const modal = document.querySelector('#authOverlay .modal');
+  let ok = false;
+  try{ ok = (await promoraHash(pass)) === PASSWORD_HASH; }
+  catch(x){ err.textContent = 'Abre o site pelo endereço https:// para entrar.'; return false; }
+  if(ok){
+    err.textContent = '';
+    document.getElementById('authPass').value = '';
+    closeOverlay('authOverlay');
+    openAdmin();
+  } else {
+    err.textContent = 'Senha incorreta.';
+    modal.classList.remove('shake'); void modal.offsetWidth; modal.classList.add('shake');
+  }
+  return false;
+}
+
+function buildAdminForms(){
+  document.getElementById('adminBots').innerHTML = CONFIG.bots.map((b, i) => `
+    <div class="admin-platform">
+      <h4>Bot ${i+1}</h4>
+      <div class="admin-row-3">
+        <label class="admin-label">Nome<input data-bi="${i}" data-bf="name" type="text"></label>
+        <label class="admin-label">Preço<input data-bi="${i}" data-bf="price" type="text" inputmode="numeric"></label>
+        <label class="admin-label">Cor<input data-bi="${i}" data-bf="accent" type="color"></label>
+      </div>
+      <label class="admin-label">Descrição curta<input data-bi="${i}" data-bf="desc" type="text"></label>
+      <div class="admin-row-2">
+        <label class="admin-label">Moeda<input data-bi="${i}" data-bf="unit" type="text"></label>
+        <label class="admin-label">Link de compra (opcional)<input data-bi="${i}" data-bf="link" type="url" placeholder="https://..."></label>
+      </div>
+    </div>`).join('');
+  const wrap = document.getElementById('adminPlatforms');
+  wrap.innerHTML = CONFIG.platforms.map((p,i)=>`
+    <div class="admin-platform">
+      <h4>Plataforma ${i+1}</h4>
+      <div class="admin-row-3">
+        <label class="admin-label">Nome<input data-i="${i}" data-f="name" type="text"></label>
+        <label class="admin-label">Logo<input data-i="${i}" data-f="logo" type="text" maxlength="2"></label>
+        <label class="admin-label">Cor<input data-i="${i}" data-f="accent" type="color"></label>
+      </div>
+      <label class="admin-label">Slogan<input data-i="${i}" data-f="tagline" type="text"></label>
+      <div class="admin-row-2">
+        <label class="admin-label">Bónus<input data-i="${i}" data-f="bonus" type="text"></label>
+        <label class="admin-label">Unidade<input data-i="${i}" data-f="unit" type="text"></label>
+      </div>
+      <label class="admin-label">Termos (1 por linha)<textarea data-i="${i}" data-f="terms" rows="3"></textarea></label>
+      <div class="admin-row-2">
+        <label class="admin-label">Link "Criar conta"<input data-i="${i}" data-f="signup" type="url" placeholder="https://..."></label>
+        <label class="admin-label">Link "Receber bónus"<input data-i="${i}" data-f="link" type="url" placeholder="https://..."></label>
+      </div>
+      <label class="admin-label">Contador após "Criar conta" (HH:MM:SS) — usa o prazo real da oferta; 00:00:00 esconde o contador<input data-i="${i}" data-f="timer" type="text" inputmode="numeric" placeholder="00:15:00"></label>
+    </div>
+  `).join('');
+}
+
+function fillAdminForm(){
+  CONFIG.platforms.forEach((p,i)=>{
+    setVal(i,'name',p.name); setVal(i,'logo',p.logo); setVal(i,'accent',p.accent);
+    setVal(i,'tagline',p.tagline); setVal(i,'bonus',p.bonus); setVal(i,'unit',p.unit);
+    setVal(i,'terms',(p.terms||[]).join('\n')); setVal(i,'link',p.link||''); setVal(i,'signup',p.signup||''); setVal(i,'timer',p.timer||'00:00:00');
+  });
+  document.getElementById('adminWA').value = CONFIG.whatsapp || '';
+  CONFIG.bots.forEach((b, i) => ['name','price','accent','desc','unit','link'].forEach(f => {
+    const el = document.querySelector(`[data-bi="${i}"][data-bf="${f}"]`); if(el) el.value = b[f] ?? '';
+  }));
+  document.getElementById('adminVidSrc').value = CONFIG.video.src || '';
+  document.getElementById('adminVidPoster').value = CONFIG.video.poster || '';
+  document.getElementById('adminVidTitle').value = CONFIG.video.title || '';
+  document.getElementById('adminTests').value = CONFIG.testimonials.map(t=>`${t.name} | ${t.loc} | ${t.text}`).join('\n');
+  document.querySelectorAll('.theme-swatch').forEach(s=> s.classList.toggle('selected', s.dataset.theme===CONFIG.theme));
+}
+function getVal(i,f){ return document.querySelector(`[data-i="${i}"][data-f="${f}"]`)?.value ?? ''; }
+function setVal(i,f,v){ const el=document.querySelector(`[data-i="${i}"][data-f="${f}"]`); if(el) el.value=v??''; }
+
+function refreshAdminNote(){
+  const n = document.getElementById('adminNote');
+  const draft = hasDraft();
+  n.classList.toggle('draft', draft);
+  n.innerHTML = draft
+    ? '<b>Tens alterações guardadas só neste navegador.</b> Os visitantes ainda veem a versão publicada. Para publicar, clica em <b>Descarregar index.html</b> e substitui o <code>index.html</code> no GitHub.'
+    : '<b>Estás a ver a versão publicada.</b> O que guardares aqui fica só neste navegador até clicares em <b>Descarregar index.html</b> e substituíres o <code>index.html</code> no GitHub.';
+}
+function openAdmin(){ buildAdminForms(); fillAdminForm(); refreshAdminNote(); openOverlay('adminOverlay'); }
+
+function applyConfigToPage(){
+  applyTheme(CONFIG.theme, true);
+  render();
+  renderTestimonials();
+  updateWA();
+}
+function saveAdmin(){
+  CONFIG = collectAdmin();
+  saveDraft(CONFIG);
+  applyConfigToPage();
+  closeOverlay('adminOverlay');
+  showToast('Guardado neste navegador. Para publicar, descarrega o index.html.');
+}
+/* "Descarregar index.html": o mesmo site, com a configuração nova já lá dentro */
+const CFG_START = '/*@config-' + 'start*/', CFG_END = '/*@config-' + 'end*/';
+function configToJS(c){
+  const s = v => JSON.stringify(v ?? '').replace(/</g, '\\u003c');
+  const L = ['window.PROMORA_CONFIG = {', '',
+    "  // Tema do site: 'neon', 'ocean', 'royal', 'sunset' ou 'light'",
+    `  theme: ${s(c.theme)},`, '',
+    "  // Botão verde do WhatsApp: link do grupo (https://chat.whatsapp.com/...) ou número com código do país (ex.: '258840000000')",
+    `  whatsapp: ${s(c.whatsapp)},`, '',
+    "  // Vídeo por cima do comparador: link direto .mp4 (pode ser 'video.mp4' no mesmo GitHub), YouTube ou Google Drive.",
+    '  // Vazio = aparece "Vídeo em breve"',
+    '  video: {',
+    `    src: ${s(c.video.src)},`,
+    `    poster: ${s(c.video.poster)},                        // imagem de capa (opcional)`,
+    `    title: ${s(c.video.title)}          // texto por cima do vídeo (opcional)`,
+    '  },', '',
+    '  // 2 bots à venda no topo. Sem link de compra, o botão abre o teu WhatsApp (número) com a mensagem do pedido.',
+    '  bots: [',
+    ...c.bots.map((b, i) => `    { name: ${s(b.name)}, desc: ${s(b.desc)}, price: ${s(b.price)}, unit: ${s(b.unit)}, accent: ${s(b.accent)}, link: ${s(b.link)} }` + (i < c.bots.length - 1 ? ',' : '')),
+    '  ],', '',
+    '  // As 3 plataformas (pela ordem em que aparecem no site)',
+    '  platforms: ['];
+  c.platforms.forEach((p, i) => {
+    L.push('    {',
+      `      name: ${s(p.name)},`,
+      `      tagline: ${s(p.tagline)},`,
+      `      logo: ${s(p.logo)},                       // 1 ou 2 letras`,
+      `      accent: ${s(p.accent)},               // cor da plataforma`,
+      `      bonus: ${s(p.bonus)},`,
+      `      unit: ${s(p.unit)},`,
+      `      terms: [${(p.terms || []).map(s).join(', ')}],`,
+      `      signup: ${s(p.signup)},                      // link do botão "Criar conta"`,
+      `      link: ${s(p.link)},                        // link do botão "Receber bónus"`,
+      `      timer: ${s(p.timer)}                // contagem depois de "Criar conta" (HH:MM:SS); '00:00:00' = sem contagem`,
+      '    }' + (i < c.platforms.length - 1 ? ',' : ''));
+  });
+  L.push('  ],', '',
+    '  // Depoimentos (só reais, com autorização). Apaga tudo entre [ e ] para esconder a secção.',
+    '  testimonials: [');
+  c.testimonials.forEach((t, i) => L.push(`    { name: ${s(t.name)}, loc: ${s(t.loc)}, text: ${s(t.text)} }` + (i < c.testimonials.length - 1 ? ',' : '')));
+  L.push('  ]', '};');
+  return L.join('\n');
+}
+async function getPageSource(){
+  if(/^https?:$/.test(location.protocol)){
+    try{
+      const r = await fetch(location.href.split('#')[0], { cache:'no-store' });
+      if(r.ok){ const t = await r.text(); if(t.includes(CFG_START) && t.includes(CFG_END)) return t; }
+    }catch(e){}
+  }
+  return PAGE_SNAPSHOT;
+}
+async function downloadSite(){
+  CONFIG = collectAdmin();
+  saveDraft(CONFIG);
+  applyConfigToPage();
+  refreshAdminNote();
+  const src = await getPageSource();
+  const a = src.indexOf(CFG_START), b = a < 0 ? -1 : src.indexOf(CFG_END, a);
+  if(a < 0 || b < 0){ showToast('Não consegui preparar o ficheiro. Tenta noutro navegador.'); return; }
+  const out = src.slice(0, a + CFG_START.length) + '\n' + configToJS(CONFIG) + '\n' + src.slice(b);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([out], { type:'text/html' }));
+  link.download = 'index.html';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  showToast('index.html descarregado. Substitui-o no GitHub para publicar.');
+}
+
+
+function collectAdmin(){
+  const next = clone(CONFIG);
+  next.platforms = next.platforms.map((p,i)=>({
+    name:    getVal(i,'name').trim() || ('Plataforma '+(i+1)),
+    logo:    (getVal(i,'logo').trim() || getVal(i,'name').trim()[0] || '·').slice(0,2),
+    accent:  getVal(i,'accent') || p.accent || '#00e676',
+    tagline: getVal(i,'tagline').trim(),
+    bonus:   getVal(i,'bonus').trim(),
+    unit:    getVal(i,'unit').trim(),
+    terms:   getVal(i,'terms').split('\n').map(t=>t.trim()).filter(Boolean),
+    link:    getVal(i,'link').trim(),
+    signup:  getVal(i,'signup').trim(),
+    timer:   getVal(i,'timer').trim() || '00:00:00'
+  }));
+  next.whatsapp = document.getElementById('adminWA').value.trim();
+  next.bots = next.bots.map((b, i) => {
+    const g = f => (document.querySelector(`[data-bi="${i}"][data-bf="${f}"]`)?.value ?? '').trim();
+    return { name: g('name') || ('Bot ' + (i+1)), desc: g('desc'), price: g('price'), unit: g('unit'), accent: g('accent') || b.accent, link: g('link') };
+  });
+  next.video = {
+    src:    document.getElementById('adminVidSrc').value.trim(),
+    poster: document.getElementById('adminVidPoster').value.trim(),
+    title:  document.getElementById('adminVidTitle').value.trim()
+  };
+
+  const parsed = document.getElementById('adminTests').value.split('\n').map(line=>{
+    const parts = line.split('|').map(s=>s.trim());
+    if(parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+    return { name:parts[0], loc:parts[1], text:parts.slice(2).join(' | ') };
+  }).filter(Boolean);
+  next.testimonials = parsed;   // vazio = secção de depoimentos escondida
+
+  const selectedTheme = document.querySelector('.theme-swatch.selected')?.dataset.theme;
+  next.theme = selectedTheme || CONFIG.theme;
+  return next;
+}
+
+function resetAdmin(){
+  if(!confirm('Apagar as alterações deste navegador e voltar à versão publicada?')) return;
+  clearDraft();
+  try{ localStorage.removeItem(ACCT_KEY); localStorage.removeItem(THEME_KEY); }catch(e){}
+  ACCTS = {};
+  CONFIG = clone(DEFAULT_CONFIG);
+  applyTheme(CONFIG.theme);
+  render();
+  renderTestimonials();
+  updateWA();
+  fillAdminForm();
+  refreshAdminNote();
+  showToast('Voltaste à versão publicada.');
+}
+
+document.querySelectorAll('.theme-swatch').forEach(s=>{
+  s.addEventListener('click', ()=>{
+    document.querySelectorAll('.theme-swatch').forEach(x=>x.classList.remove('selected'));
+    s.classList.add('selected');
+    document.body.setAttribute('data-theme', s.dataset.theme);
+  });
+});
+
+/* ---------- INIT ---------- */
+applyTheme(startTheme());
+document.getElementById('fyear').textContent = new Date().getFullYear();
+render();
+renderTestimonials();
+updateWA();
+initApp();
+document.getElementById('waBadge').classList.add('show');
+</script>
+
+</body>
+</html>
