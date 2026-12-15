@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Promora — Comparador de Bónus</title>
+<title>Promora — Caçador de Bónus Grátis</title>
 <!-- PWA: os ícones e o manifesto da app são gerados pelo script abaixo (não precisas de outros ficheiros) -->
 <meta name="theme-color" content="#0a0e14">
 <meta name="mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ html{scroll-behavior:smooth}
 body{min-height:100vh;background:radial-gradient(1400px 700px at 50% -20%,var(--bg-glow) 0%,var(--bg) 60%);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s;overflow-x:hidden}
 h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.15}
 
-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,36px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,36px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel2) 94%,var(--bg))}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.03em;cursor:default;user-select:none}
 .brand .dot{width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent);transition:all .3s}
 .head-right{display:flex;align-items:center;gap:10px}
@@ -105,7 +105,7 @@ header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-
 .section-head h2{font-size:clamp(22px,3vw,28px)}
 .section-head .sub{color:var(--muted);font-size:13px}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,22px)}
 .pcard{--c:#00e676;position:relative;background:var(--card-grad);border:1px solid var(--line);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s;box-shadow:0 20px 50px -30px var(--shadow)}
 .pcard::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(160deg,var(--c),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.4;pointer-events:none;transition:opacity .25s}
 .pcard:hover{border-color:color-mix(in srgb,var(--c) 50%,var(--line));transform:translateY(-3px);box-shadow:0 26px 60px -28px var(--shadow)}
@@ -151,8 +151,8 @@ body.booting footer{display:none}
 .bot::after{content:"";position:absolute;right:-50px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent);pointer-events:none}
 .bot-ic{grid-area:ic;position:relative;z-index:1;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#14110a;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));box-shadow:0 8px 22px -10px var(--c);animation:lfloat 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -1.4s)}
 .bot-ic svg{width:29px;height:29px}
-.bot-ic .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite;animation-delay:calc(var(--i) * 1.7s)}
-@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+.bot-ic .eye{transform-box:fill-box;transform-origin:center}
+.bot-ic .eye.shut{transform:scaleY(.12)}
 .bot-tx{grid-area:tx;min-width:0;position:relative;z-index:1}
 .bot-name{font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:17px;line-height:1.2}
 .bot-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -175,15 +175,16 @@ body.booting footer{display:none}
   .bot-desc{font-size:12px}
 }
 
-/* ============ VÍDEO (por cima do comparador) ============ */
+/* ============ VÍDEO (por cima do caçador de bónus) ============ */
 .vid{margin-top:clamp(16px,3vw,26px)}
-.vid-frame{--ar:16 / 9;position:relative;width:100%;max-width:min(760px,calc(70vh * (var(--ar))));aspect-ratio:var(--ar);margin:0 auto;border-radius:20px;overflow:hidden;background:#000;
+.vid-frame{--ar:16 / 9;position:relative;width:100%;max-width:min(760px,calc(60vh * (var(--ar))));aspect-ratio:var(--ar);margin:0 auto;border-radius:20px;overflow:hidden;background:#000;
   border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));box-shadow:0 30px 70px -36px var(--shadow),0 0 70px -34px var(--accent);animation:qin .8s cubic-bezier(.22,1,.36,1) .25s both}
 .vid-frame video,.vid-frame iframe,.vid-frame .vid-poster{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}
 .vid-frame .vid-poster{object-fit:cover}
 .vid-cover{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;border:0;padding:0;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(0,0,0,.08) 40%,rgba(0,0,0,.6));transition:opacity .35s}
 .vid-cover.gone{opacity:0;pointer-events:none}
-.vid-play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);animation:vidPulse 2.2s ease-out infinite;transition:transform .2s}
+.vid-play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);position:relative;isolation:isolate;transition:transform .2s}
+.vid-play::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);z-index:-1;animation:ringOut 2.2s ease-out infinite}
 .vid-cover:hover .vid-play{transform:scale(1.08)}
 .vid-play svg{width:30px;height:30px;margin-left:4px}
 .vid-title{position:absolute;left:18px;right:18px;bottom:16px;font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:clamp(15px,2.2vw,21px);line-height:1.25;text-align:left;text-shadow:0 2px 14px rgba(0,0,0,.65)}
@@ -193,7 +194,7 @@ body.booting footer{display:none}
   background:radial-gradient(70% 90% at 50% 35%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--panel2)}
 .vid-empty b{font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:clamp(16px,2.2vw,20px);color:var(--text)}
 .vid-empty span{font-size:13px;margin-top:-6px}
-@keyframes vidPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 22px transparent}}
+@keyframes ringOut{0%{scale:1;opacity:.55}70%,100%{scale:1.6;opacity:0}}
 @media (max-width:560px){
   .vid-frame{border-radius:16px}
   .vid-play{width:60px;height:60px}
@@ -201,7 +202,7 @@ body.booting footer{display:none}
 }
 
 /* ============ ACESSO RÁPIDO (topo) ============ */
-.quick{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,4vw,36px)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,4vw,36px)}
 .qcard{
   --c:#00e676;position:relative;display:flex;flex-direction:column;gap:14px;
   padding:16px 16px 16px 20px;border-radius:18px;overflow:hidden;
@@ -257,20 +258,20 @@ body.booting footer{display:none}
   background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),var(--panel2);
   border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));animation:cdIn .5s cubic-bezier(.22,1,.36,1)}
 .cd-strip[hidden]{display:none}
-.cd-ico{width:32px;height:32px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;color:#04120a;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:cdPulse 2s ease-out infinite}
+.cd-ico{width:32px;height:32px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;color:#04120a;background:var(--c);position:relative;isolation:isolate}
+.cd-ico::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c);z-index:-1;animation:ringOut 2s ease-out infinite}
 .cd-ico svg{width:17px;height:17px}
 .cd-txt{flex:1;min-width:0;line-height:1.25}
 .cd-txt small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .cd-txt span{display:block;font-size:12px;color:var(--muted)}
 .cd-time{font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--text)}
-.cd-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);box-shadow:0 0 10px var(--c);transition:width .5s linear}
+.cd-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);box-shadow:0 0 10px var(--c);transform-origin:0 50%;transition:transform .5s linear}
 .cd-strip.expired{border-color:color-mix(in srgb,#ff5566 45%,var(--line));background:color-mix(in srgb,#ff5566 7%,var(--panel2))}
 .cd-strip.expired .cd-ico{background:#ff5566;animation:none}
 .cd-strip.expired small{color:#ff7788}
 .cd-strip.expired .cd-time{color:var(--muted)}
 .pcard .cd-strip{margin-bottom:12px}
 @keyframes cdIn{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}
-@keyframes cdPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 
 .pc-actions{display:flex;flex-direction:column;gap:9px}
 .btn.step{display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s,border-color .25s,color .25s,box-shadow .25s,filter .15s,transform .1s}
@@ -281,7 +282,7 @@ body.booting footer{display:none}
 /* brilho que passa nos botões principais */
 .shine{position:relative;overflow:hidden;isolation:isolate}
 .shine::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;animation-delay:var(--sd,0s);pointer-events:none}
-@keyframes shine{0%{left:-70%}38%,100%{left:135%}}
+@keyframes shine{0%{translate:0 0}38%,100%{translate:456% 0}}
 
 /* ============ CARTÕES ANIMADOS ============ */
 .js .pcard:not(.in){opacity:0}
@@ -291,13 +292,12 @@ body.booting footer{display:none}
 @keyframes lfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .pc-glare{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .pc-glare::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,color-mix(in srgb,#fff 8%,transparent),transparent);transform:skewX(-18deg);animation:glare 7s ease-in-out infinite;animation-delay:calc(var(--i) * 1.3s + 1.5s)}
-@keyframes glare{0%{left:-60%}28%,100%{left:140%}}
+@keyframes glare{0%{translate:0 0}28%,100%{translate:500% 0}}
 .bonus .tag{display:flex;align-items:center;gap:6px}
-.bonus .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:tagPulse 1.8s ease-out infinite}
-@keyframes tagPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
+.bonus .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent);animation:tagPulse 1.8s ease-in-out infinite}
+@keyframes tagPulse{0%,100%{scale:1;opacity:1}50%{scale:1.7;opacity:.4}}
 
 /* ============ DEPOIMENTOS ============ */
-@property --tang{syntax:'<angle>';initial-value:0deg;inherits:false}
 .testimonials{padding-bottom:clamp(44px,6vw,80px)}
 .tst-head{text-align:center;margin-bottom:clamp(24px,4vw,38px)}
 .tst-head h2{font-size:clamp(24px,3.4vw,34px)}
@@ -312,25 +312,24 @@ body.booting footer{display:none}
   background:
     radial-gradient(140% 90% at 0% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 55%),
     var(--card-grad);
-  box-shadow:0 30px 70px -36px var(--shadow);
+  box-shadow:0 34px 80px -38px var(--shadow),0 0 70px -32px color-mix(in srgb,var(--accent) 75%,transparent);
   opacity:0;pointer-events:none;
   transform-origin:50% 100%;
   transform:translateY(48px) scale(.84);
-  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,box-shadow .5s ease;
+  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease;   /* só transform e opacidade: não repinta */
   will-change:transform,opacity;
 }
 .tcard > *{position:relative;z-index:1;transition:opacity .35s ease}
 .tcard.is-next > *,.tcard.is-next2 > *{opacity:0}
-/* borda com brilho a girar */
-.tcard::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:
-    conic-gradient(from var(--tang),transparent 0deg 190deg,color-mix(in srgb,var(--accent) 55%,transparent) 260deg,var(--accent) 300deg,color-mix(in srgb,var(--accent) 40%,#fff) 318deg,transparent 350deg),
-    linear-gradient(var(--line),var(--line));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:tspin 4.5s linear infinite;animation-play-state:paused;
-}
+/* borda com brilho a girar: o anel é fixo e só roda o brilho (transform), por isso não repinta */
+.tcard > .tring{position:absolute;inset:0;z-index:0;border-radius:inherit;padding:1.5px;pointer-events:none;overflow:hidden;background:var(--line);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tcard.is-next > .tring,.tcard.is-next2 > .tring{opacity:1}
+.tring b{display:none;position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;translate:-50% -50%;
+  background:conic-gradient(transparent 0deg 190deg,color-mix(in srgb,var(--accent) 55%,transparent) 260deg,var(--accent) 300deg,color-mix(in srgb,var(--accent) 40%,#fff) 318deg,transparent 350deg);
+  animation:tring 4.5s linear infinite}
+.tcard.is-active .tring b{display:block}
+@keyframes tring{to{rotate:360deg}}
 /* padrão de pontos no canto */
 .tcard::after{
   content:"";position:absolute;top:0;right:0;width:190px;height:190px;pointer-events:none;z-index:0;
@@ -340,10 +339,8 @@ body.booting footer{display:none}
   mask-image:radial-gradient(circle at 100% 0%,#000,transparent 68%);
   opacity:.4;
 }
-@keyframes tspin{to{--tang:360deg}}
 
-.tcard.is-active{opacity:1;transform:none;pointer-events:auto;z-index:3;box-shadow:0 34px 80px -38px var(--shadow),0 0 70px -32px color-mix(in srgb,var(--accent) 75%,transparent)}
-.tcard.is-active::before{animation-play-state:running}
+.tcard.is-active{opacity:1;transform:none;pointer-events:auto;z-index:3}
 .tcard.is-next{opacity:.5;transform:translateY(16px) scale(.94);z-index:2}
 .tcard.is-next2{opacity:.2;transform:translateY(31px) scale(.88);z-index:1}
 .tcard.is-out{opacity:0;transform:translateX(-80px) rotate(-6deg) scale(.95);z-index:4;transition:transform .55s cubic-bezier(.55,0,.45,1),opacity .4s ease}
@@ -388,8 +385,11 @@ body.booting footer{display:none}
 .tst-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:260px}
 .tst-dot{position:relative;width:8px;height:8px;border-radius:99px;border:none;padding:0;cursor:pointer;overflow:hidden;background:color-mix(in srgb,var(--text) 18%,transparent);transition:width .45s cubic-bezier(.22,1,.36,1),background .3s}
 .tst-dot.on{width:34px;background:color-mix(in srgb,var(--accent) 22%,transparent)}
-.tst-dot::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:inherit;box-shadow:0 0 10px var(--accent)}
-.tst-dot.on::after{width:calc(var(--p,0) * 100%)}
+.tst-dot::after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);border-radius:inherit;box-shadow:0 0 10px var(--accent);transform-origin:0 50%;scale:0 1}
+.tst-dot.on::after{animation:tfill var(--d,3s) linear both}
+.tst-dots.hold .tst-dot.on::after{animation-play-state:paused}
+.tst-dots.solo .tst-dot.on::after{animation:none}
+@keyframes tfill{from{scale:0 1}to{scale:1 1}}
 
 /* ============ INFO ============ */
 .info{padding-bottom:clamp(50px,7vw,80px)}
@@ -427,8 +427,12 @@ footer .flogo .dot{width:10px;height:10px;background:var(--accent);border-radius
 .wa-badge.show{display:flex}
 
 /* OVERLAYS */
-.overlay{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
-.overlay.open{opacity:1;pointer-events:auto}
+.overlay{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--bg) 84%,transparent);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+.overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s,visibility 0s}
+@media (min-width:861px){.overlay.open{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+/* nada anima enquanto está escondido ou fora do ecrã */
+.overlay:not(.open) *,.overlay:not(.open) *::before,.overlay:not(.open) *::after,
+.is-off,.is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused !important}
 .modal{width:min(520px,100%);max-height:88vh;background:var(--card-grad);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,30px);position:relative;overflow:hidden;display:flex;flex-direction:column;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px -24px var(--shadow)}
 .overlay.open .modal{transform:translateY(0) scale(1)}
 .modal .close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .15s}
@@ -490,8 +494,13 @@ footer .flogo .dot{width:10px;height:10px;background:var(--accent);border-radius
 .admin-help ol{padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .admin-help b,.admin-help code{color:var(--text)}
 .admin-help code{font-size:12px}
-pre.rules{margin:0;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:11.5px;line-height:1.5;overflow:auto;max-height:240px;white-space:pre;user-select:all}
+pre.rules{margin:0;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:11.5px;line-height:1.5;overflow:auto;max-height:320px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;user-select:all}
 .dg{font-size:12.5px;padding:5px 0;color:var(--text)}
+.bk-hint{font-size:11.5px;color:var(--muted);line-height:1.5}
+.bk-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bk-actions .btn,.hist-row .btn{width:auto;margin:0;padding:9px 16px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--text)}
+.hist-row:last-child{border-bottom:0}
 .dg b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:8px;font-size:11px}
 .dg.ok b{background:color-mix(in srgb,#00e676 22%,transparent);color:#00e676}
 .dg.no b{background:color-mix(in srgb,#ff5566 22%,transparent);color:#ff7788}
@@ -510,8 +519,8 @@ body[data-theme="light"]{--on-accent:#ffffff}
 .install-btn:active{transform:scale(.96)}
 .notif-btn{position:relative}
 .notif-btn svg{transform-origin:50% 10%}
-.notif-btn:not(.on) svg{animation:bell 4s ease-in-out infinite}
-@keyframes bell{0%,82%,100%{rotate:0deg}85%{rotate:14deg}88%{rotate:-12deg}91%{rotate:8deg}94%{rotate:-5deg}97%{rotate:2deg}}
+.notif-btn.ring:not(.on) svg{transform-origin:50% 12%;animation:bell .9s ease-in-out 1}
+@keyframes bell{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
 .notif-btn.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .notif-btn.on::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 body.standalone .install-btn,body.standalone .js-install{display:none}
@@ -640,8 +649,12 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .notif-btn svg,.ab-icon,.bm-heart,.bm-digits b,.bm-seg span.bump,.cd-strip,.cd-ico,.rf-ico,.boot i{animation:none}
+  .cd-ico::after,.vid-play::after{animation:none;opacity:0}
 }
 
+@media (max-width:1100px){
+  .quick{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:860px){
   .grid{grid-template-columns:1fr}
   .quick{grid-template-columns:1fr}
@@ -666,9 +679,9 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .tcard{transition:opacity .3s ease}
-  .tcard::before{animation:none}
+  .tring b{animation:none}
   .tcard.is-active .ttext,.tcard.is-active .tauthor,.tcard.is-active .tstars svg{animation:none}
-  .qcard,.pcard.in,.pcard .logo,.pc-glare::before,.shine::after,.bonus .tag::before,.wa-fab,.bot,.bot-ic,.bot-ic .eye,.vid-frame,.vid-play,.bots-head i{animation:none}
+  .qcard,.pcard.in,.pcard .logo,.pc-glare::before,.shine::after,.bonus .tag::before,.wa-fab,.bot,.bot-ic,.vid-frame,.vid-play,.bots-head i{animation:none}
 }
 </style>
 </head>
@@ -704,8 +717,8 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
 </section>
 
 <section class="hero wrap">
-  <div class="kicker">Comparador de bónus</div>
-  <h1>Compara bónus de apostas <em>sem iscas falsas</em>.</h1>
+  <div class="kicker">Caçador de bónus grátis</div>
+  <h1>Caça bónus de apostas <em>sem iscas falsas</em>.</h1>
   <p class="lead">Valores claros, termos visíveis e botão que te leva ao site oficial — sem empurrar para o depósito. Cada cartão mostra o que a plataforma realmente pede.</p>
   <div class="quick" id="quickGrid"></div>
   <p class="quick-note">Primeiro cria a conta, depois recebe o bónus · Novos clientes · 18+ · Aplicam-se os termos de cada plataforma</p>
@@ -808,10 +821,9 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
   <div class="modal" style="width:min(380px,100%)">
     <button class="close" onclick="closeOverlay('authOverlay')">×</button>
     <h3>Acesso restrito</h3>
-    <div class="msub">Entra com o email e a senha da tua conta Firebase</div>
+    <div class="msub">Painel de admin. Escreve a tua senha para entrar.</div>
     <form class="auth-form" id="authForm" onsubmit="return checkAuth(event)">
-      <input type="email" id="authEmail" class="auth-input" placeholder="Email do admin" autocomplete="username" style="letter-spacing:0">
-      <input type="password" id="authPass" class="auth-input" placeholder="Senha" autocomplete="current-password">
+      <input type="password" id="authPass" class="auth-input" placeholder="Senha do admin" autocomplete="current-password" autocapitalize="off" inputmode="text">
       <div class="auth-err" id="authErr"></div>
       <button type="submit" class="btn primary" id="authBtn">Entrar</button>
     </form>
@@ -826,7 +838,7 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
     </div>
     <div class="admin-body" id="adminBody">
       <div class="admin-note" id="adminNote"></div>
-      <div class="admin-note draft" id="adminLegacy" hidden></div>
+      <div class="admin-note draft" id="adminDraft" hidden></div>
       <div class="admin-section">
         <h3>Tema da aplicação</h3>
         <div class="theme-swatches" id="themeSwatches">
@@ -846,7 +858,7 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
       </div>
 
       <div class="admin-section">
-        <h3>Vídeo (por cima do comparador)</h3>
+        <h3>Vídeo (por cima do caçador de bónus)</h3>
         <div class="admin-platform">
           <label class="admin-label">Link do vídeo: MP4 direto, YouTube ou Google Drive (vazio mostra "Vídeo em breve")
             <input type="text" id="adminVidSrc" placeholder="https://.../video.mp4">
@@ -882,14 +894,29 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
         </div>
       </div>
 
+      <div class="admin-section">
+        <h3>Cópias de segurança</h3>
+        <div class="bk-hint">Sempre que guardas, a versão anterior fica guardada na nuvem (as últimas 30). Podes também descarregar um ficheiro com tudo o que está agora no painel.</div>
+        <div class="bk-actions">
+          <button class="btn ghost" type="button" onclick="downloadBackup()">Baixar cópia (.json)</button>
+          <label class="btn ghost" style="cursor:pointer">Restaurar de ficheiro<input type="file" id="bkFile" accept=".json,application/json" hidden onchange="restoreBackup(this)"></label>
+        </div>
+        <details class="admin-help" id="adminHist" ontoggle="if(this.open) loadHistory()">
+          <summary>Versões guardadas na nuvem</summary>
+          <div class="hb">
+            <div id="histList"></div>
+            <div class="bk-actions"><button class="btn ghost" type="button" onclick="loadHistory()">Atualizar lista</button></div>
+          </div>
+        </details>
+      </div>
+
       <details class="admin-help" id="adminHelp">
-        <summary>Primeira vez? Passos e regras do Firestore</summary>
+        <summary>Primeira vez? Passos e regras da base de dados</summary>
         <div class="hb">
           <ol>
-            <li>No Firebase: <b>Firestore Database</b> &gt; <b>Create database</b> (modo produção).</li>
-            <li><b>Authentication</b> &gt; <b>Get started</b> &gt; <b>Sign-in method</b>: ativa <b>Email/Password</b> e <b>Anonymous</b>.</li>
-            <li><b>Authentication</b> &gt; <b>Users</b> &gt; <b>Add user</b>: o email e a senha com que entras neste painel.</li>
-            <li><b>Firestore Database</b> &gt; <b>Rules</b>: apaga tudo, cola o texto abaixo (já tem o teu UID) e clica em <b>Publish</b>.</li>
+            <li>No Firebase: <b>Build</b> &gt; <b>Realtime Database</b> &gt; <b>Create Database</b> (qualquer localização, em modo bloqueado).</li>
+            <li>Separador <b>Rules</b>: apaga tudo, cola o texto abaixo e clica em <b>Publish</b>.</li>
+            <li>Volta aqui, clica em <b>Testar a ligação</b> e depois em <b>Guardar na nuvem</b>.</li>
           </ol>
           <pre class="rules" id="rulesText"></pre>
           <div><button class="btn ghost" style="margin:0;width:auto" onclick="copyRules()">Copiar regras</button></div>
@@ -980,72 +1007,101 @@ body.standalone .install-btn,body.standalone .js-install{display:none}
   </div>
 </div>
 
+<div class="overlay" id="askOverlay">
+  <div class="modal" style="width:min(420px,100%)">
+    <h3 id="askTitle"></h3>
+    <div class="msub" id="askBody" style="white-space:pre-line"></div>
+    <div class="legacy-actions" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn ghost" type="button" id="askNo">Cancelar</button>
+      <button class="btn primary" type="button" id="askYes">Continuar</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <!-- ============================================================
      VALORES INICIAIS DA PROMORA
      Só aparecem até guardares pela primeira vez no painel. Depois disso, tudo vem da nuvem (Firebase):
-     5 cliques no logo > email e senha > editar > "Guardar na nuvem".
+     5 cliques no logo > senha > editar > "Guardar na nuvem".
      ============================================================ -->
 <script id="promora-config">
 window.PROMORA_CONFIG = {
+
+  // Versão destes valores. Sobe o número quando mudares links/plataformas AQUI no código e quiseres que
+  // valham já por cima do que está guardado na nuvem (o que a nuvem tiver de versão anterior é substituído).
+  rev: 2,
 
   // Tema do site: 'neon', 'ocean', 'royal', 'sunset' ou 'light'
   theme: 'neon',
 
   // Botão verde do WhatsApp: link do grupo (https://chat.whatsapp.com/...) ou número com código do país (ex.: '258840000000')
-  whatsapp: '',
+  whatsapp: 'https://chat.whatsapp.com/Kuez8pfBkC3HTUvy5eT38z?s=cl&p=a&iam=2',
 
-  // Vídeo por cima do comparador: link direto .mp4 (pode ser 'video.mp4' no mesmo GitHub), YouTube ou Google Drive.
-  // Vazio = aparece "Vídeo em breve"
+  // Vídeo por cima do caçador de bónus: link direto .mp4 (pode ser 'video.mp4' no mesmo GitHub), YouTube ou Google Drive.
+  // Vazio no painel = volta a usar este link do código; para trocar, muda-o no painel ou aqui.
   video: {
-    src: '',
+    src: 'https://youtube.com/shorts/FjxUwOVxDbM?si=Hnu87l1_kSZQZ79R',
     poster: '',                        // imagem de capa (opcional)
     title: 'Vê como funciona'          // texto por cima do vídeo (opcional)
   },
 
-  // 2 bots à venda no topo. Sem link de compra, o botão abre o teu WhatsApp (número) com a mensagem do pedido.
+  // 2 bots à venda no topo (250 MT). O botão "Comprar" abre este link.
   bots: [
-    { name: 'Bot Start', desc: 'Escreve aqui o que este bot faz.',          price: '250', unit: 'MT', accent: '#ffc83d', link: '' },
-    { name: 'Bot Pro',   desc: 'Uma linha curta sobre o que o bot inclui.', price: '250', unit: 'MT', accent: '#c084fc', link: '' }
+    { name: 'Bot Start', desc: 'Ganhar no aviator tornou sem facil com nossos serviços.',          price: '250', unit: 'MT', accent: '#ffc83d', link: 'https://chat.whatsapp.com/Kuez8pfBkC3HTUvy5eT38z?s=cl&p=a&iam=2' },
+    { name: 'Bot Pro',   desc: 'Uma linha curta sobre o que o bot inclui.', price: '250', unit: 'MT', accent: '#c084fc', link: 'https://chat.whatsapp.com/Kuez8pfBkC3HTUvy5eT38z?s=cl&p=a&iam=2' }
   ],
 
-  // As 3 plataformas (pela ordem em que aparecem no site)
+  // As plataformas (pela ordem em que aparecem no site). Estes links são permanentes: ficam no código e
+  // servem sempre de base, mesmo que a nuvem esteja vazia ou indisponível.
+  // 'bonus' vazio mostra "Bónus de boas-vindas"; põe o valor real no painel (ex.: '300').
   platforms: [
     {
-      name: 'BetAlfa',
-      tagline: 'Foco em futebol moçambicano',
-      logo: 'A',                       // 1 ou 2 letras
+      name: 'Olabet',
+      tagline: 'Casa de apostas',
+      logo: 'O',                       // 1 ou 2 letras
       accent: '#00e676',               // cor da plataforma
-      bonus: '300',
+      bonus: '',
       unit: 'MT',
-      terms: ['Depósito mínimo 100 MT', 'Rollover 10× o bónus', 'Válido 7 dias após ativação'],
-      signup: '',                      // link do botão "Criar conta"
-      link: '',                        // link do botão "Receber bónus"
+      terms: ['Depósito mínimo 100 MT', 'Cria a conta primeiro e depois recebe o bónus'],
+      signup: 'https://go.aff.olabetpartners.com/l2tfq76g',   // link do botão "Criar conta"
+      link: 'https://go.aff.olabetpartners.com/l2tfq76g',     // link do botão "Receber bónus"
       timer: '00:15:00'                // contagem depois de "Criar conta" (HH:MM:SS); '00:00:00' = sem contagem
     },
     {
-      name: 'BetBeta',
-      tagline: 'Cassino e slots',
-      logo: 'B',
-      accent: '#00b0ff',
-      bonus: '500',
+      name: 'Pridebet',
+      tagline: 'Casa de apostas',
+      logo: 'P',
+      accent: '#ff4d8d',
+      bonus: '',
       unit: 'MT',
-      terms: ['Depósito mínimo 100 MT', 'Rollover 15× o bónus', 'Válido 14 dias após ativação'],
-      signup: '',
-      link: '',
+      terms: ['Depósito mínimo 100 MT', 'Cria a conta primeiro e depois recebe o bónus'],
+      signup: 'https://pridebet.co.mz/sign-up?aff=1402867',
+      link: 'https://pridebet.co.mz/sign-up?aff=1402867',
       timer: '00:15:00'
     },
     {
-      name: 'BetGama',
-      tagline: 'Odds altas em directos',
-      logo: 'C',
-      accent: '#ff9100',
-      bonus: '400',
+      name: '888bets',
+      tagline: 'Casa de apostas',
+      logo: '88',
+      accent: '#ffb300',
+      bonus: '',
       unit: 'MT',
-      terms: ['Depósito mínimo 100 MT', 'Rollover 12× o bónus', 'Válido 10 dias após ativação'],
-      signup: '',
-      link: '',
+      terms: ['Depósito mínimo 100 MT', 'Cria a conta primeiro e depois recebe o bónus'],
+      signup: 'https://tracking.888africa.com/visit/?bta=50016&brand=888mozambique',
+      link: 'https://tracking.888africa.com/visit/?bta=50016&brand=888mozambique',
+      timer: '00:15:00'
+    },
+    {
+      name: 'Placard',
+      tagline: 'Casa de apostas',
+      logo: 'PL',
+      accent: '#00b0ff',
+      bonus: '',
+      unit: 'MT',
+      terms: ['Depósito mínimo 100 MT', 'Cria a conta primeiro e depois recebe o bónus'],
+      signup: 'https://media1.placard.co.mz/redirect.aspx?pid=11631&bid=1723',
+      link: 'https://media1.placard.co.mz/redirect.aspx?pid=11631&bid=1723',
       timer: '00:15:00'
     }
   ],
@@ -1071,8 +1127,8 @@ const FALLBACK_CONFIG = {
   whatsapp: '',
   video: { src:'', poster:'', title:'Vê como funciona' },
   bots: [
-    { name:'Bot Start', desc:'Escreve aqui o que este bot faz.', price:'250', unit:'MT', accent:'#ffc83d', link:'' },
-    { name:'Bot Pro', desc:'Uma linha curta sobre o que o bot inclui.', price:'250', unit:'MT', accent:'#c084fc', link:'' }
+    { name:'Bot Start', desc:'Apr3nda a faturar boa grana com nossos bots.', price:'300', unit:'MT', accent:'#ffc83d', link:'' },
+    { name:'Bot Pro', desc:'aprenda a faturar boa grana com nossos servicos.', price:'250', unit:'MT', accent:'#c084fc', link:'' }
   ],
   platforms: [
     { name:'BetAlfa', tagline:'Foco em futebol moçambicano', logo:'A', accent:'#00e676', bonus:'300', unit:'MT', terms:['Depósito mínimo 100 MT','Rollover 10× o bónus','Válido 7 dias após ativação'], link:'', signup:'', timer:'00:15:00' },
@@ -1087,11 +1143,12 @@ function normalizeConfig(c){
   const base = clone(FALLBACK_CONFIG);
   c = (c && typeof c === 'object') ? clone(c) : base;
   c.theme = c.theme || 'neon';
+  c.rev = Number(c.rev) || 0;
   c.whatsapp = c.whatsapp || '';
   c.video = Object.assign({ src:'', poster:'', title:'' }, (c.video && typeof c.video === 'object') ? c.video : base.video);
   if(!Array.isArray(c.bots) || c.bots.length !== 2) c.bots = base.bots;
   c.bots = c.bots.map((b, i) => Object.assign({ name:'Bot ' + (i+1), desc:'', price:'250', unit:'MT', accent:'#ffc83d', link:'' }, b));
-  if(!Array.isArray(c.platforms) || c.platforms.length !== 3) c.platforms = base.platforms;
+  if(!Array.isArray(c.platforms) || c.platforms.length < 1 || c.platforms.length > 8) c.platforms = base.platforms;
   c.platforms = c.platforms.map(p => Object.assign(
     { name:'', tagline:'', logo:'', accent:'#00e676', bonus:'', unit:'', terms:[], link:'', signup:'', timer:'00:00:00' }, p));
   if(!Array.isArray(c.testimonials)) c.testimonials = [];
@@ -1101,41 +1158,34 @@ const DEFAULT_CONFIG = normalizeConfig(window.PROMORA_CONFIG || FALLBACK_CONFIG)
 
 let CONFIG = clone(DEFAULT_CONFIG);
 
-/* ---------- NUVEM (Firebase) ----------
-   Tudo o que muda (links, bónus, bots, vídeo, depoimentos) fica no Firestore, em site/config.
-   O estado de cada visitante (contas criadas, contador, tema) fica em visitors/{id}.
-   Nada disto é guardado no navegador.
-   A chave abaixo é pública por desenho (todas as páginas Firebase a mostram): quem protege
-   os dados são as regras do Firestore (painel Admin > "Primeira vez?"). */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCB2CdHW8cKQeYk5x7wHa6sOiWIWHGCoqo",
-  authDomain: "aviator-4-1687a.firebaseapp.com",
-  projectId: "aviator-4-1687a",
-  storageBucket: "aviator-4-1687a.firebasestorage.app",
-  messagingSenderId: "72664155943",
-  appId: "1:72664155943:web:3cfd0517fd41eae8978b02",
-  measurementId: "G-0K1E1GT6VY"
-};
-const FB_URL = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const SDK = (async () => {
-  const [A, F, U] = await Promise.all([
-    import(FB_URL + 'firebase-app.js'),
-    import(FB_URL + 'firebase-firestore.js'),
-    import(FB_URL + 'firebase-auth.js')
-  ]);
-  return { A, F, U };
-})();
-SDK.catch(() => {});
+/* ---------- NUVEM (Realtime Database) ----------
+   O que editas no painel (links, bónus, bots, vídeo, depoimentos) fica guardado na Realtime Database
+   do Firebase, em promora/config, e todos os visitantes recebem-no. Fala-se com ela por HTTPS, sem
+   instalar nada. Dos visitantes não se guarda nada na base de dados. */
+const ADMIN_PASSWORD = '869355135';            // senha do painel (5 cliques no logo). Muda aqui quando quiseres.
+const FIREBASE_PROJECT = 'aviator-4-1687a';
+const DATABASE_URL = '';                       // vazio = descobre sozinho. Ou cola aqui o endereço que o Firebase mostra em Realtime Database.
+const DB_PATH = 'promora/config';
+const POLL_MS = 30000;                         // os visitantes confirmam novidades a cada 30 s (e quando voltam à página)
+const DB_CANDIDATES = DATABASE_URL ? [DATABASE_URL.replace(/\/+$/, '')] : [
+  `https://${FIREBASE_PROJECT}-default-rtdb.firebaseio.com`,
+  `https://${FIREBASE_PROJECT}-default-rtdb.europe-west1.firebasedatabase.app`,
+  `https://${FIREBASE_PROJECT}-default-rtdb.asia-southeast1.firebasedatabase.app`
+];
 
-const Cloud = { A:null, F:null, U:null, db:null, auth:null, status:'connecting', error:'', visitorError:'', updatedAt:null, admin:null };
-const READY = { cfg:false, vis:false };      // o site só aparece quando a config e o visitante chegaram
+const Cloud = { status:'connecting', error:'', updatedAt:null, base:'' };
+const READY = { cfg:false, vis:false };   // vis = tipos de letra prontos (evita o texto a saltar quando carregam)
 let BOOTED = false;
-const VISITOR = { theme:null, updates:null };  // preferências do visitante (vêm da nuvem)
-let ACCTS = {};                                // plataformas onde o visitante já clicou em "Criar conta"
-const LOCAL = {};                              // cliques ainda a caminho da nuvem
-let visUid = null, visUnsub = null, visPromise = null, adminP = null;
 
-const LEGACY_KEYS = ['promora_draft', 'promora_v1', 'palpite_v1'];   // dados antigos do navegador (só para importar uma vez)
+/* estado do visitante: só nesta sessão do navegador (sessionStorage); nada vai para a base de dados */
+const MEM = {};
+const sess = {
+  get(k){ if(k in MEM) return MEM[k]; try{ const v = sessionStorage.getItem('pv_' + k); if(v != null) return (MEM[k] = JSON.parse(v)); }catch(e){} return null; },
+  set(k, v){ MEM[k] = v; try{ if(v == null) sessionStorage.removeItem('pv_' + k); else sessionStorage.setItem('pv_' + k, JSON.stringify(v)); }catch(e){} }
+};
+const VISITOR = { theme: sess.get('theme'), updates: sess.get('updates') };   // preferências desta sessão
+let ACCTS = (a => (a && typeof a === 'object') ? a : {})(sess.get('accounts'));   // plataformas onde já clicou em "Criar conta"
+
 
 function canonConfig(c){
   return JSON.stringify({
@@ -1147,44 +1197,124 @@ function canonConfig(c){
   });
 }
 function sameConfig(a, b){ try{ return canonConfig(a) === canonConfig(b); }catch(e){ return false; } }
-function tsMs(v){ return (v && typeof v.toMillis === 'function') ? v.toMillis() : (typeof v === 'number' ? v : Date.now()); }
 
-/* mensagens em português para os erros do Firebase */
-function cloudErr(e, ctx){
+/* mensagens em português para os erros */
+function cloudErr(e){
   const c = String((e && (e.code || e.message)) || e || '');
-  if(/invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login/.test(c)) return 'Email ou senha incorretos.';
-  if(/too-many-requests/.test(c)) return 'Demasiadas tentativas. Espera uns minutos e tenta outra vez.';
-  if(/operation-not-allowed|admin-restricted/.test(c)) return ctx === 'visitor'
-    ? 'Ativa o login "Anonymous" em Authentication > Sign-in method, no Firebase.'
-    : 'Ativa o método "Email/Password" em Authentication > Sign-in method, no Firebase.';
-  if(/configuration-not-found/.test(c)) return 'No Firebase, abre Authentication e clica em "Get started".';
-  if(/network-request-failed/.test(c)) return 'Sem ligação à internet.';
-  if(/permission-denied|insufficient-permissions/.test(c)) return 'O Firestore recusou (regras). Cola as regras da ajuda "Primeira vez?" e publica-as.';
-  if(/not-signed-in/.test(c)) return 'Entra primeiro com o teu email e senha.';
-  if(/timeout/.test(c)) return 'O Firebase não respondeu. Verifica a internet e as regras do Firestore.';
-  if(/unavailable|not-found|failed-precondition/.test(c)) return 'Firestore indisponível: confirma que criaste a base de dados (Firestore Database > Create database).';
-  if(/^sdk$|sdk/.test(c)) return 'Não consegui carregar o Firebase. Verifica a internet.';
+  if(/permission-denied/.test(c)) return 'A base de dados recusou (regras). Cola as regras da ajuda "Primeira vez?" em Realtime Database > Rules e clica em Publish.';
+  if(/db-404/.test(c)) return 'Não encontrei a Realtime Database. No Firebase abre Build > Realtime Database e clica em Create Database.';
+  if(/timeout/.test(c)) return 'A base de dados não respondeu. Verifica a internet e tenta outra vez.';
+  if(/network/.test(c)) return 'Sem ligação à base de dados. Verifica a internet e se criaste a Realtime Database no Firebase.';
+  if(/^http-/.test(c)) return 'A base de dados respondeu com erro (' + c.slice(5) + ').';
+  if(/not-signed-in/.test(c)) return 'Entra primeiro com a tua senha de admin.';
   return 'Erro: ' + (c || 'desconhecido');
 }
 
-/* ---- configuração do site (em tempo real) ---- */
-function onCfgSnap(snap){
-  if(snap.exists()){
-    const d = snap.data();
-    Cloud.status = 'live';
-    Cloud.updatedAt = (d.updatedAt && typeof d.updatedAt.toDate === 'function') ? d.updatedAt.toDate() : null;
-    delete d.updatedAt;
-    applyRemoteConfig(normalizeConfig(d));
-  } else {
-    Cloud.status = 'empty'; Cloud.updatedAt = null;
-    applyRemoteConfig(clone(DEFAULT_CONFIG));
-  }
-  READY.cfg = true; tryBoot();
-  refreshAdminNote();
+/* ---- ligação à Realtime Database (HTTPS direto, sem bibliotecas) ---- */
+function fetchT(url, opts, ms){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  return fetch(url, Object.assign({}, opts, { signal:c.signal }))
+    .catch(e => { throw { code: (e && e.name === 'AbortError') ? 'timeout' : 'network' }; })
+    .finally(() => clearTimeout(t));
 }
-function onCfgErr(err){
-  Cloud.status = 'error'; Cloud.error = (err && err.code) || String(err);
-  console.warn('Promora: não consegui ler a configuração na nuvem.', err);
+let dbBase = null, dbProbe = null;
+/* descobre o endereço da base de dados (a localização muda o endereço): pergunta a todos ao mesmo tempo */
+function discover(){
+  if(dbBase) return Promise.resolve(dbBase);
+  if(!dbProbe){
+    dbProbe = new Promise(resolve => {
+      let left = DB_CANDIDATES.length, done = false;
+      const fin = base => { if(!done){ done = true; resolve(base); } };
+      DB_CANDIDATES.forEach(base => {
+        fetchT(`${base}/${DB_PATH}.json?shallow=true`, { cache:'no-store' }, 8000)
+          .then(r => { if(r.status === 200 || r.status === 401 || r.status === 403){ dbBase = base; fin(base); } })
+          .catch(() => {})
+          .finally(() => { if(--left === 0) fin(DB_CANDIDATES[0]); });   // ninguém confirmou: tenta o primeiro e o erro explica
+      });
+    });
+    dbProbe.then(() => { dbProbe = null; });
+  }
+  return dbProbe;
+}
+function dbFail(r){
+  if(r.status === 401 || r.status === 403) throw { code:'permission-denied' };
+  if(r.status === 404) throw { code:'db-404' };
+  if(!r.ok) throw { code:'http-' + r.status };
+}
+async function cloudGet(){
+  const base = await discover();
+  const r = await fetchT(`${base}/${DB_PATH}.json`, { cache:'no-store' }, 10000);
+  dbFail(r);
+  Cloud.base = base;
+  try{ return await r.json(); }catch(e){ throw { code:'http-json' }; }
+}
+async function rawPut(data){
+  const base = await discover();
+  const r = await fetchT(`${base}/${DB_PATH}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(data) }, 12000);
+  dbFail(r);
+  Cloud.base = base;
+  return data;
+}
+const cloudPut = cfg => rawPut(Object.assign(clone(cfg), { rev: DEFAULT_CONFIG.rev, updatedAt: Date.now() }));
+
+/* a base de dados não guarda listas vazias: o que faltar volta a ser vazio (e não os valores iniciais) */
+function fillGaps(d){
+  const arr = v => Array.isArray(v) ? v : ((v && typeof v === 'object') ? Object.values(v) : []);
+  d.testimonials = arr(d.testimonials);
+  if(d.platforms && typeof d.platforms === 'object'){
+    d.platforms = arr(d.platforms);
+    d.platforms.forEach(p => { if(p) p.terms = arr(p.terms); });
+  }
+  if(d.bots && typeof d.bots === 'object') d.bots = arr(d.bots);
+  return d;
+}
+
+/* Os links que estão no código são permanentes: servem de base quando a nuvem está vazia, indisponível,
+   é de uma versão anterior do site, ou tem um link em branco. */
+function effective(d){
+  const D = DEFAULT_CONFIG, k = s => String(s || '').trim().toLowerCase();
+  if((Number(d.rev) || 0) < (Number(D.rev) || 0)){
+    const next = clone(D);                                   // o código manda; mantém o que a nuvem tinha de vídeo, depoimentos e tema
+    if(d.video && d.video.src) next.video = Object.assign({}, next.video, d.video);
+    if(Array.isArray(d.testimonials) && d.testimonials.length) next.testimonials = d.testimonials;
+    if(d.theme) next.theme = d.theme;
+    return { cfg: next, outdated: true };
+  }
+  d.platforms.forEach(p => {
+    const def = D.platforms.find(x => k(x.name) === k(p.name));
+    if(def){ if(!p.signup) p.signup = def.signup; if(!p.link) p.link = def.link; }
+  });
+  d.bots.forEach(b => { const def = D.bots.find(x => k(x.name) === k(b.name)); if(def && !b.link) b.link = def.link; });
+  if(!d.whatsapp) d.whatsapp = D.whatsapp;
+  if(!d.video || !String(d.video.src || '').trim()) d.video = Object.assign({}, D.video, d.video || {}, { src: D.video.src });
+  return { cfg: d, outdated: false };
+}
+
+let pulling = false, lastSave = 0;
+async function pullConfig(){
+  if(pulling) return;
+  pulling = true;
+  const t0 = Date.now();
+  try{
+    const d = await cloudGet();
+    if(t0 >= lastSave){                                  // se acabaste de guardar, esta resposta já é antiga
+      if(d && typeof d === 'object' && d.platforms){
+        const stamp = (typeof d.updatedAt === 'number') ? new Date(d.updatedAt) : null;
+        const eff = effective(normalizeConfig(fillGaps(d)));
+        Cloud.status = eff.outdated ? 'outdated' : 'live'; Cloud.error = '';
+        Cloud.updatedAt = stamp;
+        applyRemoteConfig(eff.cfg);
+      } else {
+        Cloud.status = 'empty'; Cloud.error = ''; Cloud.updatedAt = null;
+        applyRemoteConfig(clone(DEFAULT_CONFIG));
+      }
+    }
+  }catch(e){
+    console.warn('Promora: não consegui ler a nuvem.', e);
+    if(Cloud.status !== 'live' && Cloud.status !== 'outdated'){ Cloud.status = 'error'; Cloud.error = (e && e.code) || String(e); }   // já tinha dados: mantém-nos
+  }finally{
+    pulling = false;
+  }
   READY.cfg = true; tryBoot();
   refreshAdminNote();
 }
@@ -1199,7 +1329,9 @@ function applyRemoteConfig(next){
   if(j(prev.bots) !== j(next.bots)) renderBots();
   if(j(prev.platforms) !== j(next.platforms)) renderPlatforms();
   if(j(prev.testimonials) !== j(next.testimonials)) renderTestimonials();
+  watchMotion();
 }
+
 function tryBoot(){ if(!BOOTED && READY.cfg && READY.vis) bootDone(); }
 function bootDone(){
   if(BOOTED) return;
@@ -1209,86 +1341,13 @@ function bootDone(){
   render();
   renderTestimonials();
   refreshUpdatesUI();
+  watchMotion();
 }
-
-/* ---- visitante (anónimo) ---- */
-function watchVisitor(uid){
-  if(visUid === uid) return;
-  stopVisitor();
-  visUid = uid;
-  const F = Cloud.F;
-  visUnsub = F.onSnapshot(F.doc(Cloud.db, 'visitors', uid), snap => {
-    const d = snap.exists() ? snap.data({ serverTimestamps:'estimate' }) : {};
-    const acc = d.accounts || {};
-    const next = {};
-    for(const k in acc){
-      const v = acc[k];
-      if(v && v.n){ next[k] = { n:v.n, at:tsMs(v.at) }; delete LOCAL[k]; }
-    }
-    for(const k in LOCAL) if(!next[k]) next[k] = LOCAL[k];   // clique ainda a caminho da nuvem
-    ACCTS = next;
-    VISITOR.theme = THEME_CYCLE.includes(d.theme) ? d.theme : null;
-    VISITOR.updates = typeof d.updates === 'boolean' ? d.updates : null;
-    Cloud.visitorError = '';
-    READY.vis = true;
-    if(BOOTED){ if(VISITOR.theme) applyTheme(VISITOR.theme); updateStates(); refreshUpdatesUI(); }
-    else tryBoot();
-  }, err => {
-    Cloud.visitorError = (err && err.code) || String(err);
-    console.warn('Promora: não consegui ler o estado do visitante.', err);
-    READY.vis = true; tryBoot(); refreshAdminNote();
-  });
-}
-function stopVisitor(){ if(visUnsub){ visUnsub(); visUnsub = null; } visUid = null; }
-/* só cria o visitante anónimo quando ele faz algo que precisa de ser guardado (clicar em "Criar conta", mudar o tema…) */
-function ensureVisitor(){
-  if(visUid) return Promise.resolve(visUid);
-  if(!visPromise){
-    visPromise = (async () => {
-      if(!(await CLOUD)) throw { code:'sdk' };
-      if(typeof Cloud.auth.authStateReady === 'function') await Cloud.auth.authStateReady();
-      let user = Cloud.auth.currentUser;
-      if(!user) user = (await Cloud.U.signInAnonymously(Cloud.auth)).user;
-      watchVisitor(user.uid);
-      return user.uid;
-    })();
-    visPromise.then(() => { visPromise = null; }, () => { visPromise = null; });
-  }
-  return visPromise;
-}
-async function saveVisitor(patch){
-  const uid = await ensureVisitor();
-  const F = Cloud.F;
-  await F.setDoc(F.doc(Cloud.db, 'visitors', uid), typeof patch === 'function' ? patch(F) : patch, { merge:true });
-}
-
-async function cloudStart(){
-  let S;
-  try{ S = await SDK; }
-  catch(e){
-    console.warn('Promora: o Firebase não carregou.', e);
-    Cloud.status = 'error'; Cloud.error = 'sdk';
-    READY.cfg = READY.vis = true; tryBoot();
-    return false;
-  }
-  try{
-    const { A, F, U } = S;
-    Object.assign(Cloud, { A, F, U });
-    const app = A.initializeApp(FIREBASE_CONFIG);
-    Cloud.db = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });   // funciona também em redes móveis com proxy
-    Cloud.auth = U.initializeAuth(app, { persistence: [U.indexedDBLocalPersistence] });  // só o ID anónimo; sem localStorage
-    F.onSnapshot(F.doc(Cloud.db, 'site', 'config'), onCfgSnap, onCfgErr);
-    U.onAuthStateChanged(Cloud.auth, user => {
-      if(user) watchVisitor(user.uid);
-      else { stopVisitor(); READY.vis = true; tryBoot(); }
-    });
-    return true;
-  }catch(e){
-    console.warn('Promora: erro ao iniciar o Firebase.', e);
-    Cloud.status = 'error'; Cloud.error = (e && e.code) || 'sdk';
-    READY.cfg = READY.vis = true; tryBoot();
-    return false;
-  }
+function cloudStart(){
+  pullConfig();
+  setInterval(() => { if(!document.hidden) pullConfig(); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) pullConfig(); });
+  addEventListener('online', pullConfig);
 }
 
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1314,7 +1373,7 @@ function renderPlatforms(){
         <div class="q-logo">${esc(p.logo || p.name[0] || '·')}</div>
         <div class="q-info">
           <div class="q-name">${esc(p.name)}</div>
-          <div class="q-bonus">Bónus <b>${esc(p.bonus)} ${esc(p.unit)}</b></div>
+          <div class="q-bonus">Bónus <b style="white-space:nowrap">${esc(p.bonus ? p.bonus + ' ' + p.unit : 'de boas-vindas')}</b></div>
         </div>
         <div class="q-rank">#${i+1}</div>
       </div>
@@ -1346,7 +1405,7 @@ function renderPlatforms(){
       <div class="bonus">
         <div>
           <div class="lbl">Bónus de boas-vindas</div>
-          <div class="val"><span class="count" data-to="${esc(p.bonus)}">${esc(p.bonus)}</span><small>${esc(p.unit)}</small></div>
+          <div class="val">${p.bonus ? `<span class="count" data-to="${esc(p.bonus)}">${esc(p.bonus)}</span><small>${esc(p.unit)}</small>` : `<span class="count" data-to="" style="font-size:17px">Consulta a oferta</span>`}</div>
         </div>
         <div class="tag">Novos clientes</div>
       </div>
@@ -1460,11 +1519,11 @@ function renderVideo(){
   if(s.vertical) frame.style.setProperty('--ar', '9 / 16');
   const thumb = v.poster || (s.kind === 'youtube' ? `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg` : '');
   frame.innerHTML = (thumb ? '<img class="vid-poster" alt="">' : '<div class="vid-empty"></div>') + cover;
-  if(thumb) frame.querySelector('img').src = thumb;
+  if(thumb){ const im = frame.querySelector('img'); im.decoding = 'async'; im.onerror = () => im.remove(); im.src = thumb; }   // sem capa (sem rede): fica o fundo preto com o botão
   frame.querySelector('.vid-cover').onclick = () => {
     const f = document.createElement('iframe');
     f.src = s.kind === 'youtube'
-      ? `https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1`
+      ? `https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`
       : `https://drive.google.com/file/d/${s.id}/preview`;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
@@ -1472,6 +1531,15 @@ function renderVideo(){
     frame.innerHTML = '';
     frame.appendChild(f);
   };
+}
+
+/* só anima o que se vê: quando um bloco sai do ecrã, as suas animações param (classe .is-off) */
+let motionObs = null;
+function watchMotion(){
+  if(!('IntersectionObserver' in window)) return;
+  if(motionObs) motionObs.disconnect();
+  motionObs = new IntersectionObserver(en => en.forEach(x => x.target.classList.toggle('is-off', !x.isIntersecting)), { rootMargin: '120px 0px' });
+  document.querySelectorAll('.qcard,.pcard,.bot,.vid-frame,.bots-head').forEach(el => motionObs.observe(el));
 }
 
 /* cartões entram ao aparecer no ecrã + valor do bónus a contar */
@@ -1519,10 +1587,12 @@ const TST = {
   idx: 0,
   total: 0,
   delay: 3000,   // 3 segundos por cartão
-  elapsed: 0,
-  last: 0,
-  paused: false,
-  raf: 0,
+  left: 3000,    // tempo que falta para o próximo cartão
+  startedAt: 0,
+  timer: 0,
+  running: false,
+  paused: false, // rato por cima / dedo no cartão
+  inView: true,  // a secção está no ecrã
   settleT: 0,
   resumeT: 0
 };
@@ -1532,13 +1602,15 @@ const pad2 = n => String(n).padStart(2,'0');
 
 function renderTestimonials(){
   const list = CONFIG.testimonials;
-  TST.total = list.length; TST.idx = 0; TST.elapsed = 0;
-  clearTimeout(TST.settleT);
+  TST.total = list.length; TST.idx = 0; TST.left = TST.delay;
+  clearTimeout(TST.settleT); clearTimeout(TST.timer); TST.running = false;
+  dotsEl.style.setProperty('--d', TST.delay + 'ms');
 
   document.querySelector('section.testimonials').hidden = !list.length;   // sem depoimentos, a secção esconde-se
   if(!list.length){
     stage.innerHTML = '';
     dotsEl.innerHTML = '';
+    tstSync();
     return;
   }
 
@@ -1546,6 +1618,7 @@ function renderTestimonials(){
     const initials = (t.name||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase() || '?';
     return `
       <article class="tcard" style="--av:${AV_COLORS[i % AV_COLORS.length]}">
+        <i class="tring" aria-hidden="true"><b></b></i>
         <div class="tcard-top">
           <div class="tq">${ICON_QUOTE}</div>
           <div class="tstars" aria-label="5 de 5 estrelas">${ICON_STAR.repeat(5)}</div>
@@ -1566,8 +1639,9 @@ function renderTestimonials(){
   dotsEl.innerHTML = list.map((_,i)=>`<button class="tst-dot" data-td="${i}" aria-label="Depoimento ${i+1}"></button>`).join('');
   dotsEl.querySelectorAll('[data-td]').forEach(d=> d.onclick = ()=> tstGo(+d.dataset.td));
 
+  dotsEl.classList.toggle('solo', list.length < 2);
   layoutCards(-1);
-  if(!TST.raf){ TST.last = performance.now(); TST.raf = requestAnimationFrame(tstLoop); }
+  tstSync();
 }
 
 /* posiciona cada cartão na pilha: activo, atrás (1 e 2), a sair ou escondido */
@@ -1587,7 +1661,6 @@ function layoutCards(outIdx){
   });
   dotsEl.querySelectorAll('.tst-dot').forEach((d,i)=>{
     d.classList.toggle('on', i === TST.idx);
-    d.style.setProperty('--p', 0);
   });
 }
 
@@ -1600,7 +1673,7 @@ function tstGo(target, dir){
   const prev = TST.idx;
   clearTimeout(TST.settleT);
   TST.idx = next;
-  TST.elapsed = 0;
+  clearTimeout(TST.timer); TST.running = false; TST.left = TST.delay;
 
   if(dir > 0){
     // o cartão actual sai pela esquerda, o seguinte sobe para a frente
@@ -1617,38 +1690,45 @@ function tstGo(target, dir){
   }
   // depois da saída, o cartão volta para o fundo da pilha
   TST.settleT = setTimeout(()=> layoutCards(-1), 650);
+  tstSync();
 }
 function tstStep(d){ tstGo(TST.idx + d, d); }
 
-/* relógio único: avança a cada 3s e enche a barra do ponto activo */
-function tstLoop(now){
-  const dt = Math.min(100, now - TST.last);
-  TST.last = now;
-  if(TST.total > 1 && !TST.paused && !document.querySelector('.overlay.open')){
-    TST.elapsed += dt;
-    if(TST.elapsed >= TST.delay) tstStep(1);
+/* relógio único: um só temporizador (nada corre a cada fotograma). A barra do ponto activo enche por CSS
+   e para junto com ele quando a secção sai do ecrã, o separador fica em segundo plano ou há uma janela aberta. */
+function tstSync(){
+  const want = TST.total > 1 && !TST.paused && TST.inView && !document.hidden && !document.querySelector('.overlay.open');
+  dotsEl.classList.toggle('hold', !want);
+  if(want && !TST.running){
+    TST.running = true; TST.startedAt = performance.now();
+    TST.timer = setTimeout(() => { TST.running = false; tstStep(1); tstSync(); }, Math.max(40, TST.left));
+  } else if(!want && TST.running){
+    TST.running = false; clearTimeout(TST.timer);
+    TST.left = Math.max(40, TST.left - (performance.now() - TST.startedAt));
   }
-  const dot = dotsEl.querySelector('.tst-dot.on');
-  if(dot) dot.style.setProperty('--p', Math.min(1, TST.elapsed / TST.delay).toFixed(3));
-  TST.raf = requestAnimationFrame(tstLoop);
+}
+document.addEventListener('visibilitychange', tstSync);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(en => { TST.inView = en[en.length - 1].isIntersecting; tstSync(); }, { threshold: .15 })
+    .observe(document.querySelector('section.testimonials'));
 }
 
 /* pausa com o rato por cima (só rato, não toque) */
-stage.addEventListener('pointerenter', e=>{ if(e.pointerType === 'mouse') TST.paused = true; });
-stage.addEventListener('pointerleave', e=>{ if(e.pointerType === 'mouse') TST.paused = false; });
+stage.addEventListener('pointerenter', e=>{ if(e.pointerType === 'mouse'){ TST.paused = true; tstSync(); } });
+stage.addEventListener('pointerleave', e=>{ if(e.pointerType === 'mouse'){ TST.paused = false; tstSync(); } });
 
 /* toque: pausa enquanto o dedo está no cartão + swipe */
 let tsx = 0, tsy = 0;
 stage.addEventListener('touchstart', e=>{
   clearTimeout(TST.resumeT);
-  TST.paused = true;
+  TST.paused = true; tstSync();
   tsx = e.touches[0].clientX; tsy = e.touches[0].clientY;
 },{passive:true});
 stage.addEventListener('touchend', e=>{
   const dx = e.changedTouches[0].clientX - tsx;
   const dy = e.changedTouches[0].clientY - tsy;
   if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) tstStep(dx < 0 ? 1 : -1);
-  TST.resumeT = setTimeout(()=>{ TST.paused = false; }, 1200);
+  TST.resumeT = setTimeout(()=>{ TST.paused = false; tstSync(); }, 1200);
 },{passive:true});
 
 /* setas */
@@ -1693,25 +1773,17 @@ function accountOf(i){
 function hasAccount(i){ return !!accountOf(i); }
 function markAccount(i){
   if(accountOf(i)) return;                       // o prazo não recomeça se clicar outra vez
-  const n = CONFIG.platforms[i].name;
-  ACCTS[i] = LOCAL[i] = { n, at: Date.now() };          // aparece já; a nuvem confirma logo a seguir
-  saveVisitor(F => ({ accounts: { [i]: { n, at: F.serverTimestamp() } } })).catch(e => {
-    Cloud.visitorError = (e && e.code) || String(e);
-    console.warn('Promora: não consegui guardar na nuvem (o contador vale só nesta sessão).', e);
-  });
+  ACCTS[i] = { n: CONFIG.platforms[i].name, at: Date.now() };
+  sess.set('accounts', ACCTS);
 }
 function deadline(i){
   const r = accountOf(i), dur = parseHMS(CONFIG.platforms[i].timer);
   return (r && dur) ? { end: r.at + dur, dur } : null;
 }
-async function resetAccounts(){
-  ACCTS = {};
-  for(const k in LOCAL) delete LOCAL[k];
+function resetAccounts(){
+  ACCTS = {}; sess.set('accounts', null);
   updateStates();
-  try{
-    await saveVisitor(F => ({ accounts: F.deleteField() }));
-    showToast('Os teus cliques em "Criar conta" foram apagados.');
-  }catch(e){ showToast('Não consegui apagar na nuvem. ' + cloudErr(e, 'visitor')); }
+  showToast('Os teus cliques em "Criar conta" foram apagados.');
 }
 
 /* liga/desliga o estado "conta criada" e o contador em cada plataforma, sem refazer os cartões */
@@ -1739,7 +1811,7 @@ function tickStrips(){
     const t = fmtHMS(left);
     const time = s.querySelector('.cd-time');
     if(time.textContent !== t) time.textContent = t;
-    s.querySelector('.cd-bar').style.width = (left / dl.dur * 100).toFixed(2) + '%';
+    s.querySelector('.cd-bar').style.transform = 'scaleX(' + (left / dl.dur).toFixed(4) + ')';
     if(s.classList.contains('expired') !== expired || !s.dataset.ready){
       s.dataset.ready = '1';
       s.classList.toggle('expired', expired);
@@ -1811,7 +1883,7 @@ function openBonusFlow(i){
   const modal = document.getElementById('bonusModal');
   modal.style.setProperty('--c', p.accent || 'var(--accent)');
   document.getElementById('bmLogo').textContent = p.logo || p.name[0] || '·';
-  document.getElementById('bmTitle').textContent = `${p.bonus} ${p.unit} na ${p.name}`.trim();
+  document.getElementById('bmTitle').textContent = p.bonus ? `${p.bonus} ${p.unit} na ${p.name}`.trim() : `Bónus na ${p.name}`;
   const dl = deadline(i);
   document.getElementById('bmStepText').textContent = dl
     ? `Conclui o registo no site da ${p.name}. Depois volta aqui e toca em Receber bónus antes de o tempo acabar.`
@@ -1964,7 +2036,7 @@ async function subscribeToPush(){
 }
 async function toggleUpdates(){
   if(updatesOn()){
-    VISITOR.updates = false; saveVisitor({ updates:false }).catch(() => {});
+    VISITOR.updates = false; sess.set('updates', false);
     refreshUpdatesUI();
     showToast('Atualizações desativadas.');
     return;
@@ -1978,7 +2050,7 @@ async function toggleUpdates(){
   if(Notification.permission === 'denied'){ showToast('As notificações estão bloqueadas. Ativa-as nas definições do navegador.'); return; }
   const perm = await Notification.requestPermission();
   if(perm !== 'granted'){ showToast('Sem permissão, não te conseguimos avisar das novidades.'); return; }
-  VISITOR.updates = true; saveVisitor({ updates:true }).catch(() => {});
+  VISITOR.updates = true; sess.set('updates', true);
   refreshUpdatesUI();
   showToast('Atualizações ativadas!');
   notify('Atualizações ativadas', 'Vais receber aqui os novos bónus da Promora.');
@@ -1997,7 +2069,7 @@ function openTerms(i){
   document.getElementById('m-title').textContent = p.name + ' — Termos do bónus';
   document.getElementById('m-sub').textContent = 'Condições da oferta';
   document.getElementById('m-body').innerHTML = `
-    <p><strong>Bónus:</strong> ${esc(p.bonus)} ${esc(p.unit)}</p>
+    <p><strong>Bónus:</strong> ${p.bonus ? esc(p.bonus) + ' ' + esc(p.unit) : 'de boas-vindas'}</p>
     <p>Requisitos:</p>
     <ul>${p.terms.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
     <p>Apenas novos clientes · +18 · Joga com responsabilidade.</p>
@@ -2006,18 +2078,28 @@ function openTerms(i){
 }
 
 /* ---------- OVERLAYS ---------- */
-function openOverlay(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
-function closeOverlay(id){ document.getElementById(id).classList.remove('open'); if(!document.querySelector('.overlay.open')) document.body.style.overflow=''; }
+function openOverlay(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; tstSync(); }
+function closeOverlay(id, force){
+  if(id === 'askOverlay' && askDone){ askDone(false); return; }
+  if(id === 'adminOverlay' && !force && adminDirty()){
+    askConfirm('Fechar sem guardar?', 'Tens alterações por guardar. Se fechares agora, ficam só como rascunho nesta sessão.', 'Fechar mesmo assim').then(y => { if(y) closeOverlay('adminOverlay', true); });
+    return;
+  }
+  document.getElementById(id).classList.remove('open');
+  if(!document.querySelector('.overlay.open')) document.body.style.overflow='';
+  tstSync();
+}
 document.querySelectorAll('.overlay').forEach(o=> o.addEventListener('click', e=>{ if(e.target===o) closeOverlay(o.id); }));
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id)); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const open = document.querySelectorAll('.overlay.open'); if(open.length) closeOverlay(open[open.length - 1].id); } });
+addEventListener('beforeunload', e=>{ if(adminDirty()){ e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- TEMA ---------- */
 const THEME_CYCLE = ['neon','ocean','royal','sunset','light'];
 function applyTheme(name, remember){
   document.body.setAttribute('data-theme', name);
-  if(remember){ VISITOR.theme = name; saveVisitor({ theme:name }).catch(() => {}); }   // a escolha do visitante fica na nuvem
+  if(remember){ VISITOR.theme = name; sess.set('theme', name); }   // a escolha fica só nesta sessão
 }
-function startTheme(){ return VISITOR.theme || CONFIG.theme; }
+function startTheme(){ return THEME_CYCLE.includes(VISITOR.theme) ? VISITOR.theme : CONFIG.theme; }
 document.getElementById('themeCycle').addEventListener('click', ()=>{
   const i = THEME_CYCLE.indexOf(document.body.getAttribute('data-theme'));
   applyTheme(THEME_CYCLE[(i+1)%THEME_CYCLE.length], true);
@@ -2043,64 +2125,45 @@ function updateWA(){
 
 /* ---------- ADMIN (5 cliques no logo) ---------- */
 let clickCount=0, clickTimer=null;
-const adminUser = () => (Cloud.admin && Cloud.admin.auth.currentUser) || null;
+document.getElementById('adminBody').addEventListener('input', () => saveDraft());
+document.getElementById('adminBody').addEventListener('change', () => saveDraft());
+document.getElementById('adminBody').addEventListener('click', e => { if(e.target.closest('.theme-swatch')) saveDraft(); });
+let adminOn = false;                           // sessão do admin: só em memória, acaba ao fechar a página
+const adminUser = () => adminOn;
 document.getElementById('brand').addEventListener('click', ()=>{
   clickCount++;
   clearTimeout(clickTimer);
   clickTimer = setTimeout(()=>{ clickCount=0; }, 1500);
   if(clickCount>=5){
     clickCount=0; clearTimeout(clickTimer);
-    if(adminUser()){ openAdmin(); return; }
+    if(adminOn){ openAdmin(); return; }
     openOverlay('authOverlay');
-    setTimeout(()=>document.getElementById('authEmail')?.focus(), 120);
+    setTimeout(()=>document.getElementById('authPass')?.focus(), 120);
   }
 });
 
-/* o painel entra com a conta Firebase do admin (email e senha). A sessão fica só em memória: ao fechar a página, sai. */
-function adminInit(){
-  if(!adminP){
-    adminP = (async () => {
-      if(!(await CLOUD)) throw { code:'sdk' };
-      const { A, F, U } = Cloud;
-      const app = A.initializeApp(FIREBASE_CONFIG, 'admin');
-      const auth = U.initializeAuth(app, { persistence: U.inMemoryPersistence });
-      const db = F.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
-      return (Cloud.admin = { app, auth, db });
-    })();
-    adminP.catch(() => { adminP = null; });
-  }
-  return adminP;
-}
-async function checkAuth(e){
+function checkAuth(e){
   e.preventDefault();
-  const email = document.getElementById('authEmail').value.trim();
-  const pass = document.getElementById('authPass').value;
+  const input = document.getElementById('authPass');
+  const pass = input.value.trim();
   const err = document.getElementById('authErr');
   const modal = document.querySelector('#authOverlay .modal');
-  const btn = document.getElementById('authBtn');
-  const shake = () => { modal.classList.remove('shake'); void modal.offsetWidth; modal.classList.add('shake'); };
   err.textContent = '';
-  if(!email || !pass){ err.textContent = 'Escreve o email e a senha.'; shake(); return false; }
-  btn.disabled = true; btn.textContent = 'A entrar…';
-  try{
-    const ad = await adminInit();
-    await Cloud.U.signInWithEmailAndPassword(ad.auth, email, pass);
-    document.getElementById('authPass').value = '';
+  if(pass && pass === ADMIN_PASSWORD){
+    adminOn = true;
+    input.value = '';
     closeOverlay('authOverlay');
     openAdmin();
-  }catch(x){
-    console.warn('Promora: login do admin falhou.', x);
-    err.textContent = cloudErr(x);
-    shake();
-  }finally{
-    btn.disabled = false; btn.textContent = 'Entrar';
+  } else {
+    err.textContent = pass ? 'Senha incorreta.' : 'Escreve a senha.';
+    modal.classList.remove('shake'); void modal.offsetWidth; modal.classList.add('shake');
   }
   return false;
 }
-async function adminLogout(){
-  try{ if(Cloud.admin) await Cloud.U.signOut(Cloud.admin.auth); }catch(e){}
-  closeOverlay('adminOverlay');
-  showToast('Sessão terminada.');
+function adminLogout(){
+  const out = () => { adminOn = false; closeOverlay('adminOverlay', true); showToast('Sessão terminada.'); };
+  if(adminDirty()) askConfirm('Sair sem guardar?', 'Tens alterações por guardar. Se saíres agora, ficam só como rascunho nesta sessão.', 'Sair mesmo assim').then(y => { if(y) out(); });
+  else out();
 }
 
 function buildAdminForms(){
@@ -2162,30 +2225,33 @@ function fillAdminForm(cfg){
 function getVal(i,f){ return document.querySelector(`[data-i="${i}"][data-f="${f}"]`)?.value ?? ''; }
 function setVal(i,f,v){ const el=document.querySelector(`[data-i="${i}"][data-f="${f}"]`); if(el) el.value=v??''; }
 
-/* regras do Firestore já com o UID de quem está dentro do painel */
-function rulesText(uid){
-  return `rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    // Configuração do site: todos leem, só o admin escreve
-    match /site/{doc} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == '${uid || 'COLA_AQUI_O_UID_DO_ADMIN'}';
-    }
-
-    // Estado de cada visitante: só o próprio lê e escreve o seu
-    match /visitors/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['accounts', 'theme', 'updates', 'ping']);
+/* regras da Realtime Database: todos leem promora/config; a gravação não deixa apagar nem guardar lixo;
+   promora/history guarda as versões anteriores (só se pode criar ou apagar, não alterar) */
+function rulesText(){
+  return `{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "promora": {
+      "config": {
+        ".read": true,
+        ".write": "newData.exists()",
+        ".validate": "newData.hasChildren(['platforms', 'bots'])"
+      },
+      "history": {
+        ".read": true,
+        "$id": {
+          ".write": "!data.exists() || !newData.exists()",
+          ".validate": "newData.hasChildren(['platforms', 'bots'])"
+        }
+      }
     }
   }
 }`;
 }
 async function copyRules(){
   const t = document.getElementById('rulesText').textContent;
-  try{ await navigator.clipboard.writeText(t); showToast('Regras copiadas. Cola-as no Firestore > Rules e clica em Publish.'); }
+  try{ await navigator.clipboard.writeText(t); showToast('Regras copiadas. Cola-as em Realtime Database > Rules e clica em Publish.'); }
   catch(e){
     const r = document.createRange(); r.selectNodeContents(document.getElementById('rulesText'));
     const s = getSelection(); s.removeAllRanges(); s.addRange(r);
@@ -2194,87 +2260,206 @@ async function copyRules(){
 }
 
 /* dados antigos que este navegador ainda tem guardados (versões anteriores do site): só para os trazer para a nuvem uma vez */
-function readLegacy(){
-  try{
-    for(const k of LEGACY_KEYS){
-      const raw = localStorage.getItem(k);
-      if(!raw) continue;
-      const old = JSON.parse(raw);
-      if(old && Array.isArray(old.platforms) && old.platforms.length === 3){
-        if(k !== 'promora_draft'){
-          old.platforms.forEach(pl => { pl.terms = (pl.terms || []).map(t => String(t).replace(/^Depósito mínimo\s+\d+/i, 'Depósito mínimo 100')); });
-          if(!Array.isArray(old.testimonials) || old.testimonials.some(t => /^Exemplo [A-Z]$/.test((t && t.name) || ''))) old.testimonials = clone(DEFAULT_CONFIG.testimonials);
-        }
-        return { key:k, cfg:normalizeConfig(old) };
-      }
-    }
-  }catch(e){}
-  return null;
-}
-function clearLegacy(){ try{ LEGACY_KEYS.forEach(k => localStorage.removeItem(k)); }catch(e){} }
-function refreshLegacy(){
-  const box = document.getElementById('adminLegacy');
-  const L = readLegacy();
-  box.hidden = !L;
-  if(!L) return;
-  const links = L.cfg.platforms.filter(p => p.link || p.signup).length;
-  box.innerHTML = `<b>Encontrei dados antigos guardados neste navegador</b>${links ? ` (com links de ${links} plataforma${links > 1 ? 's' : ''})` : ''}. Traz-os para o painel, revê e clica em <b>Guardar na nuvem</b>: assim não se perdem.
-    <div class="legacy-actions"><button class="btn primary" onclick="importLegacy()">Trazer para o painel</button><button class="btn ghost" onclick="dropLegacy()">Apagar do navegador</button></div>`;
-}
-function importLegacy(){
-  const L = readLegacy(); if(!L) return;
-  fillAdminForm(L.cfg);
-  document.getElementById('adminBody')?.scrollTo({ top:0 });
-  showToast('Dados antigos no painel. Revê e clica em Guardar na nuvem.');
-}
-function dropLegacy(){
-  if(!confirm('Apagar os dados antigos deste navegador? Se ainda não os guardaste na nuvem, perdem-se.')) return;
-  clearLegacy(); refreshLegacy();
-}
-
 function refreshAdminNote(){
   const n = document.getElementById('adminNote');
   if(!n) return;
-  const u = adminUser();
   let cls = '', html;
   if(Cloud.status === 'live'){
     const when = Cloud.updatedAt ? Cloud.updatedAt.toLocaleString('pt-PT') : '';
-    html = `<b>Ligado à nuvem.</b> O que guardares aparece já a todos os visitantes${when ? ` · última gravação: ${esc(when)}` : ''}.`;
+    html = `<b>Ligado à nuvem.</b> O que guardares aparece a todos os visitantes${when ? ` · última gravação: ${esc(when)}` : ''}.`;
+  } else if(Cloud.status === 'outdated'){
+    cls = 'draft';
+    html = '<b>O site foi atualizado.</b> A versão guardada na nuvem era anterior, por isso o site está a usar os links que estão no código (permanentes). Clica em <b>Guardar na nuvem</b> para atualizar a nuvem.';
   } else if(Cloud.status === 'empty'){
     cls = 'draft';
-    html = '<b>Ainda não há nada guardado na nuvem.</b> O que vês são os valores iniciais. Clica em <b>Guardar na nuvem</b> para publicar.';
+    html = '<b>Ainda não há nada guardado na nuvem.</b> O site usa os links que estão no código. Clica em <b>Guardar na nuvem</b> para os guardar também lá.';
   } else if(Cloud.status === 'error'){
     cls = 'bad';
     html = `<b>Não consegui ler a nuvem.</b> ${esc(cloudErr({ code:Cloud.error }))}`;
   } else {
     html = '<b>A ligar à nuvem…</b>';
   }
-  if(Cloud.visitorError) html += `<br>Visitantes: ${esc(cloudErr({ code:Cloud.visitorError }, 'visitor'))}`;
-  if(u) html += `<br>Sessão: ${esc(u.email || '')}`;
   n.className = 'admin-note ' + cls;
   n.innerHTML = html;
   const r = document.getElementById('rulesText');
-  if(r) r.textContent = rulesText(u && u.uid);
+  if(r) r.textContent = rulesText();
 }
 async function runDiagnostic(){
   const box = document.getElementById('adminDiag');
   box.innerHTML = '<div class="dg">A verificar…</div>';
   const rows = [];
   const row = (ok, label, extra) => rows.push(`<div class="dg ${ok ? 'ok' : 'no'}"><b>${ok ? '✓' : '✗'}</b>${esc(label)}${extra ? ` <span>· ${esc(extra)}</span>` : ''}</div>`);
-  if(Cloud.status === 'live') row(true, 'Ler a configuração na nuvem');
-  else if(Cloud.status === 'empty') row(true, 'Ler a configuração na nuvem', 'ainda vazia; clica em Guardar na nuvem');
-  else row(false, 'Ler a configuração na nuvem', cloudErr({ code:Cloud.error }));
-  try{ await saveVisitor(F => ({ ping: F.serverTimestamp() })); Cloud.visitorError = ''; row(true, 'Visitantes: login anónimo e gravação'); }
-  catch(e){ Cloud.visitorError = (e && e.code) || String(e); row(false, 'Visitantes: login anónimo e gravação', cloudErr(e, 'visitor')); }
-  const u = adminUser();
-  row(!!u, 'Sessão de admin', u ? u.email : 'sem sessão');
+  dbBase = null;
+  await discover();
+  if(!dbBase) row(false, 'Encontrar a base de dados', 'não encontrei: cria-a em Build > Realtime Database > Create Database');
+  else {
+    row(true, 'Encontrar a base de dados', dbBase.replace('https://', ''));
+    let cur, readOk = false;
+    try{ cur = await cloudGet(); readOk = true; row(true, 'Ler promora/config', cur ? 'tem dados' : 'ainda vazio'); }
+    catch(e){ row(false, 'Ler promora/config', cloudErr(e)); }
+    if(readOk){
+      if(cur && typeof cur === 'object'){
+        try{ await rawPut(cur); row(true, 'Gravar promora/config'); }
+        catch(e){ row(false, 'Gravar promora/config', cloudErr(e)); }
+      } else row(true, 'Gravar promora/config', 'confirma-se ao clicar em Guardar na nuvem');
+      try{ const ks = await histKeys(); row(true, 'Cópias de segurança (promora/history)', ks.length + (ks.length === 1 ? ' versão guardada' : ' versões guardadas')); }
+      catch(e){ row(false, 'Cópias de segurança (promora/history)', /permission/.test((e && e.code) || '') ? 'atualiza as regras (ajuda "Primeira vez?")' : cloudErr(e)); }
+    }
+  }
+  row(adminOn, 'Sessão de admin', adminOn ? 'aberta' : 'sem sessão');
   box.innerHTML = rows.join('');
   refreshAdminNote();
 }
 function openAdmin(){
-  buildAdminForms(); fillAdminForm(); refreshAdminNote(); refreshLegacy();
+  buildAdminForms(); fillAdminForm(); markAdminClean();
+  adminStamp = Cloud.updatedAt ? +Cloud.updatedAt : 0;
+  refreshAdminNote(); refreshDraft();
   document.getElementById('adminDiag').innerHTML = '';
   openOverlay('adminOverlay');
+}
+
+/* ---------- PROTEÇÕES: nada do que editas se perde ---------- */
+let adminBase = '', adminStamp = 0, askDone = null, draftT = null;
+const HIST_KEEP = 30;
+
+function adminDirty(){
+  try{ return adminOn && document.getElementById('adminOverlay').classList.contains('open') && canonConfig(collectAdmin()) !== adminBase; }
+  catch(e){ return false; }
+}
+function markAdminClean(){ try{ adminBase = canonConfig(collectAdmin()); }catch(e){} }
+
+/* pergunta própria (o confirm() do navegador falha em pré-visualizações) */
+function askConfirm(title, body, yes){
+  return new Promise(res => {
+    document.getElementById('askTitle').textContent = title;
+    document.getElementById('askBody').textContent = body;
+    const Y = document.getElementById('askYes'), N = document.getElementById('askNo');
+    Y.textContent = yes || 'Continuar';
+    const done = v => { askDone = null; Y.onclick = N.onclick = null; closeOverlay('askOverlay'); res(v); };
+    Y.onclick = () => done(true); N.onclick = () => done(false);
+    askDone = done;
+    openOverlay('askOverlay');
+  });
+}
+
+/* links que existem na nuvem e que o painel vai deixar em branco */
+function linkList(c){
+  const L = [];
+  c.platforms.forEach((p, i) => { L.push(['p' + i + 's', p.name + ': Criar conta', p.signup]); L.push(['p' + i + 'l', p.name + ': Receber bónus', p.link]); });
+  c.bots.forEach((b, i) => L.push(['b' + i, b.name + ': compra', b.link]));
+  L.push(['v', 'Vídeo', c.video.src], ['w', 'WhatsApp', c.whatsapp]);
+  return L;
+}
+function lostLinks(cur, next){
+  const n = {}; linkList(next).forEach(([k, , v]) => { n[k] = String(v || '').trim(); });
+  return linkList(cur).filter(([k, , v]) => String(v || '').trim() && !n[k]).map(([, l]) => l);
+}
+
+/* rascunho: o que escreves no painel fica guardado nesta sessão (sobrevive a recarregar a página) */
+function saveDraft(){
+  clearTimeout(draftT);
+  draftT = setTimeout(() => {
+    if(!adminOn) return;
+    try{
+      const cfg = collectAdmin();
+      sess.set('adminDraft', canonConfig(cfg) === adminBase ? null : { cfg, at: Date.now() });
+    }catch(e){}
+  }, 400);
+}
+function refreshDraft(){
+  const box = document.getElementById('adminDraft');
+  const d = sess.get('adminDraft');
+  let show = false;
+  try{ show = !!(d && d.cfg && canonConfig(d.cfg) !== adminBase); }catch(e){}
+  box.hidden = !show;
+  if(!show) return;
+  const t = new Date(d.at).toLocaleTimeString('pt-PT', { hour:'2-digit', minute:'2-digit' });
+  box.innerHTML = `<b>Tens alterações por guardar</b> (rascunho das ${esc(t)}, desta sessão). Recupera-as e clica em <b>Guardar na nuvem</b>.
+    <div class="legacy-actions"><button class="btn primary" onclick="restoreDraft()">Recuperar</button><button class="btn ghost" onclick="dropDraft()">Descartar</button></div>`;
+}
+function restoreDraft(){
+  const d = sess.get('adminDraft'); if(!d || !d.cfg) return;
+  fillAdminForm(d.cfg);
+  document.getElementById('adminDraft').hidden = true;
+  showToast('Rascunho recuperado. Clica em Guardar na nuvem.');
+}
+function dropDraft(){ sess.set('adminDraft', null); refreshDraft(); }
+
+/* cópias de segurança na nuvem (promora/history): guarda a versão que vai ser substituída */
+async function histKeys(){
+  const base = await discover();
+  const r = await fetchT(`${base}/promora/history.json?shallow=true`, { cache:'no-store' }, 10000);
+  dbFail(r);
+  const d = await r.json();
+  return (d && typeof d === 'object') ? Object.keys(d).filter(k => /^v\d+$/.test(k)) : [];
+}
+async function histBackup(obj, stamp){
+  const base = await discover();
+  const keys = await histKeys();                          // falha com permission-denied se as regras ainda não têm "history"
+  const key = 'v' + (stamp || Date.now());
+  if(!keys.includes(key)){
+    const r = await fetchT(`${base}/promora/history/${key}.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(obj) }, 12000);
+    dbFail(r);
+    keys.push(key);
+  }
+  keys.sort();
+  for(const k of keys.slice(0, Math.max(0, keys.length - HIST_KEEP))){
+    try{ await fetchT(`${base}/promora/history/${k}.json`, { method:'DELETE' }, 8000); }catch(e){}
+  }
+}
+async function loadHistory(){
+  const box = document.getElementById('histList');
+  box.textContent = 'A carregar…';
+  try{
+    const keys = (await histKeys()).sort().reverse();
+    box.innerHTML = keys.length
+      ? keys.map(k => `<div class="hist-row"><span>${esc(new Date(+k.slice(1)).toLocaleString('pt-PT'))}</span><button class="btn ghost" onclick="restoreVersion('${k}')">Restaurar</button></div>`).join('')
+      : '<div class="dg">Ainda não há versões guardadas. A primeira aparece quando guardares alterações por cima de uma versão existente.</div>';
+  }catch(e){
+    box.innerHTML = `<div class="dg no"><b>✗</b>${esc(/permission/.test((e && e.code) || '') ? 'Atualiza as regras da base de dados (ajuda "Primeira vez?").' : cloudErr(e))}</div>`;
+  }
+}
+async function restoreVersion(k){
+  if(!/^v\d+$/.test(k)) return;
+  try{
+    const base = await discover();
+    const r = await fetchT(`${base}/promora/history/${k}.json`, { cache:'no-store' }, 10000);
+    dbFail(r);
+    const d = await r.json();
+    if(!d || !d.platforms) throw { code:'http-vazio' };
+    delete d.updatedAt;
+    fillAdminForm(normalizeConfig(fillGaps(d)));
+    showToast('Versão carregada no painel. Revê e clica em Guardar na nuvem.');
+  }catch(e){ showToast(cloudErr(e)); }
+}
+
+/* cópia em ficheiro no teu dispositivo */
+function downloadBackup(){
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const blob = new Blob([JSON.stringify({ app:'promora', savedAt:d.toISOString(), config:collectAdmin() }, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `promora-copia-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showToast('Cópia descarregada. Guarda o ficheiro num sítio seguro.');
+}
+function restoreBackup(input){
+  const f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const j = JSON.parse(rd.result);
+      const raw = (j && j.config) ? j.config : j;
+      if(!raw || !raw.platforms) throw 0;
+      delete raw.updatedAt;
+      fillAdminForm(normalizeConfig(fillGaps(raw)));
+      showToast('Cópia carregada no painel. Revê e clica em Guardar na nuvem.');
+    }catch(e){ showToast('Esse ficheiro não é uma cópia do Promora.'); }
+  };
+  rd.readAsText(f);
 }
 
 async function saveAdmin(){
@@ -2283,18 +2468,39 @@ async function saveAdmin(){
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = 'A guardar…';
   try{
-    const ad = await adminInit();
-    if(!ad.auth.currentUser) throw { code:'app/not-signed-in' };
-    const F = Cloud.F;
-    const write = F.setDoc(F.doc(ad.db, 'site', 'config'), Object.assign(clone(next), { updatedAt: F.serverTimestamp() }));
-    write.catch(() => {});
-    await Promise.race([write, new Promise((_, rej) => setTimeout(() => rej({ code:'app/timeout' }), 12000))]);
-    clearLegacy();
+    if(!adminOn) throw { code:'not-signed-in' };
+    /* 1) lê o que está na nuvem agora: nunca grava às cegas (se não conseguir ler, não grava) */
+    const cur = await cloudGet();
+    const curCfg = (cur && typeof cur === 'object' && cur.platforms) ? normalizeConfig(fillGaps(Object.assign({}, cur))) : null;
+    const curStamp = (cur && typeof cur.updatedAt === 'number') ? cur.updatedAt : 0;
+    /* 2) alguém (ou outro dispositivo) guardou depois de abrires o painel? */
+    if(curCfg && curStamp > adminStamp){
+      const ok = await askConfirm('A nuvem mudou entretanto',
+        'Foram guardadas alterações às ' + new Date(curStamp).toLocaleString('pt-PT') + ', depois de abrires o painel (talvez por ti, noutro dispositivo). Se guardares agora, essa versão é substituída, mas fica na lista de versões guardadas.',
+        'Guardar mesmo assim');
+      if(!ok) return;
+    }
+    /* 3) vais deixar em branco links que existem na nuvem? */
+    if(curCfg){
+      const gone = lostLinks(curCfg, next);
+      if(gone.length){
+        const ok = await askConfirm('Apagar links?',
+          gone.length + ' link(s) que existem na nuvem vão ficar em branco:\n• ' + gone.slice(0, 6).join('\n• ') + (gone.length > 6 ? '\n• …' : ''),
+          'Guardar mesmo assim');
+        if(!ok) return;
+      }
+    }
+    const hist = curCfg ? histBackup(cur, curStamp).then(() => null, e => e) : Promise.resolve(null);   // cópia da versão que vai ser substituída
+    const saved = await cloudPut(next);
+    lastSave = Date.now();
+    Cloud.status = 'live'; Cloud.error = ''; Cloud.updatedAt = new Date(saved.updatedAt);
+    adminStamp = saved.updatedAt; adminBase = canonConfig(next); sess.set('adminDraft', null);
     applyTheme(next.theme);
-    applyRemoteConfig(next);
+    applyRemoteConfig(effective(Object.assign(clone(next), { rev: DEFAULT_CONFIG.rev })).cfg);
     refreshAdminNote();
-    closeOverlay('adminOverlay');
-    showToast('Guardado na nuvem. Os visitantes já veem a nova versão.');
+    closeOverlay('adminOverlay', true);
+    showToast('Guardado na nuvem. Os visitantes recebem a nova versão em instantes.');
+    hist.then(err => { if(err) showToast('Guardado, mas a cópia de segurança falhou: ' + (/permission/.test(err.code || '') ? 'atualiza as regras (ajuda "Primeira vez?").' : cloudErr(err))); });
   }catch(e){
     console.warn('Promora: não consegui guardar.', e);
     showToast(cloudErr(e));
@@ -2340,10 +2546,14 @@ function collectAdmin(){
   return next;
 }
 
-function reloadFromCloud(){
-  if(!confirm('Descartar o que alteraste aqui e voltar ao que está na nuvem?')) return;
+async function reloadFromCloud(){
+  const ok = await askConfirm('Repor da nuvem?', 'Descarta o que alteraste aqui e volta ao que está na nuvem.', 'Repor');
+  if(!ok) return;
+  await pullConfig();
   applyTheme(startTheme());
-  fillAdminForm();
+  fillAdminForm(); markAdminClean();
+  adminStamp = Cloud.updatedAt ? +Cloud.updatedAt : 0;
+  sess.set('adminDraft', null); refreshDraft();
   refreshAdminNote();
   showToast('Voltaste ao que está na nuvem.');
 }
@@ -2361,10 +2571,21 @@ document.getElementById('fyear').textContent = new Date().getFullYear();
 updateWA();
 initApp();
 document.getElementById('waBadge').classList.add('show');
-/* versões antigas guardavam o estado do visitante no navegador: agora está na nuvem */
-try{ ['promora_contas', 'promora_timers', 'promora_theme', 'promora_updates'].forEach(k => localStorage.removeItem(k)); }catch(e){}
-const CLOUD = cloudStart();
-setTimeout(() => { READY.cfg = READY.vis = true; tryBoot(); }, 7000);   // rede lenta: mostra os valores iniciais e atualiza quando a nuvem responder
+/* pequenos toques de vida, só por instantes (em vez de animações sempre a correr): o sino toca e os bots piscam */
+if(!REDUCED) setInterval(() => {
+  if(document.hidden) return;
+  const n = document.getElementById('notifBtn');
+  if(n && !n.classList.contains('on')){ n.classList.add('ring'); setTimeout(() => n.classList.remove('ring'), 1000); }
+  document.querySelectorAll('.bot:not(.is-off) .eye').forEach((e, k) => setTimeout(() => { e.classList.add('shut'); setTimeout(() => e.classList.remove('shut'), 140); }, (k % 2) * 700));
+}, 4500);
+cloudStart();
+(function(){
+  const go = () => { READY.vis = true; tryBoot(); };
+  if(document.fonts && document.fonts.load){
+    Promise.race([Promise.all([document.fonts.load('600 16px "Space Grotesk"'), document.fonts.load('400 16px Inter')]), new Promise(r => setTimeout(r, 1500))]).then(go, go);
+  } else go();
+})();
+setTimeout(() => { READY.cfg = true; READY.vis = true; tryBoot(); }, 7000);   // rede lenta: mostra os valores iniciais e atualiza quando a nuvem responder
 </script>
 
 </body>
